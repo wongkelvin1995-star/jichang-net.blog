@@ -1,0 +1,112 @@
+---
+import { SYMPTOMS, QUESTIONS } from '../lib/diagnosis.ts';
+---
+<div class="panel" id="diagnosis" data-diagnosis>
+  <form>
+    <fieldset>
+      <legend>第 1 步：现在最接近哪种情况？</legend>
+      <div class="choices">
+        {SYMPTOMS.map(([id, label]) => <label><input type="radio" name="symptom" value={id} required />{label}</label>)}
+      </div>
+    </fieldset>
+    <div data-questions hidden>
+      <p class="muted small" style="margin:14px 0 0">第 2 步：回答对照问题。没做过的选“还没试”，结果会如实标记为未核实。</p>
+      {QUESTIONS.map((q) => (
+        <fieldset data-q={q.id} hidden>
+          <legend>{q.text}</legend>
+          <div class="choices">
+            {q.options.map(([v, label]) => <label><input type="radio" name={q.id} value={v} checked={v === 'unknown'} />{label}</label>)}
+          </div>
+        </fieldset>
+      ))}
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn" type="submit">生成排查建议</button>
+        <button class="btn ghost" type="reset">重新开始</button>
+      </div>
+    </div>
+  </form>
+  <div class="result" data-result aria-live="polite" tabindex="-1" hidden></div>
+  <p class="small muted" style="margin:14px 0 0">答案只在你的浏览器内计算，不会上传。本工具不读取设备信息，也不做任何网络探测。</p>
+  <noscript><p class="notice">诊断工具需要启用 JavaScript。可改用 <a href="/connection/">连接问题专题</a> 中的排查顺序。</p></noscript>
+</div>
+
+<script>
+  import { diagnose, questionsFor, CAT, SYMPTOMS, type Symptom } from '../lib/diagnosis.ts';
+  const el = (tag: string, text = '', cls = '') => {
+    const n = document.createElement(tag);
+    if (text) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  };
+  for (const root of document.querySelectorAll<HTMLElement>('[data-diagnosis]')) {
+    const form = root.querySelector('form')!;
+    const box = root.querySelector<HTMLElement>('[data-questions]')!;
+    const out = root.querySelector<HTMLElement>('[data-result]')!;
+    const symptom = () => (new FormData(form).get('symptom') as Symptom | null);
+    const sync = () => {
+      const s = symptom();
+      box.hidden = !s;
+      const ids = s ? questionsFor(s).map((q) => q.id) : [];
+      for (const f of box.querySelectorAll<HTMLFieldSetElement>('[data-q]')) f.hidden = !ids.includes(f.dataset.q!);
+    };
+    form.addEventListener('change', (e) => {
+      out.hidden = true;
+      if ((e.target as HTMLInputElement).name === 'symptom') sync();
+    });
+    form.addEventListener('reset', () => setTimeout(() => { out.hidden = true; sync(); }));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const s = symptom();
+      if (!s) return;
+      const data = new FormData(form);
+      const answers: Record<string, string> = {};
+      for (const q of questionsFor(s)) answers[q.id] = String(data.get(q.id) ?? 'unknown');
+      const r = diagnose(s, answers);
+      out.replaceChildren();
+      const list = (title: string, items: string[], empty: string) => {
+        out.append(el('h3', title));
+        const ul = el('ul');
+        for (const i of items.length ? items : [empty]) ul.append(el('li', i));
+        out.append(ul);
+      };
+      out.append(el('h3', '可能的故障来源'));
+      out.append(el('p', r.caveat, 'notice'));
+      r.findings.forEach((f, i) => {
+        const d = el('div', '', i === 0 ? 'finding first' : 'finding');
+        const head = el('p');
+        const a = el('a', CAT[f.cat].name) as HTMLAnchorElement;
+        a.href = CAT[f.cat].href;
+        head.append(el('span', f.level, f.level === '优先排查' ? 'tag warn' : 'tag ok'), ' ', a);
+        d.append(head, el('p', f.reasons.join('；'), 'small muted'));
+        out.append(d);
+      });
+      list('已经排除或可能性降低的因素', r.excluded, '目前没有可以排除的因素。');
+      list('尚未核实的因素', r.unverified, '无');
+      list('下一步检查建议', r.steps, '按上面的优先顺序逐项做对照。');
+      list('需要收集的证据', r.evidence, '');
+      list('适合联系的支持渠道', r.support, '');
+      const actions = el('div', '', 'btn-row');
+      const copy = el('button', '复制排查结果', 'btn ghost') as HTMLButtonElement;
+      copy.type = 'button';
+      const label = SYMPTOMS.find((x) => x[0] === s)![1];
+      copy.onclick = async () => {
+        const text = [`现象：${label}`, r.caveat, ...r.findings.map((f) => `${f.level}：${CAT[f.cat].name}`), '下一步：', ...r.steps, '需收集：', ...r.evidence].join('\n');
+        try { await navigator.clipboard.writeText(text); copy.textContent = '已复制'; }
+        catch { copy.textContent = '复制失败，请手动选择文字'; }
+      };
+      const rep = el('a', '去整理客服故障报告', 'btn') as HTMLAnchorElement;
+      rep.href = '/tools/report/';
+      actions.append(copy, rep);
+      out.append(actions);
+      out.hidden = false;
+      out.focus({ preventScroll: true });
+      out.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+    const preset = new URLSearchParams(location.search).get('s') ?? root.dataset.preset;
+    if (preset) {
+      const input = form.querySelector<HTMLInputElement>(`input[name="symptom"][value="${CSS.escape(preset)}"]`);
+      if (input) input.checked = true;
+    }
+    sync();
+  }
+</script>

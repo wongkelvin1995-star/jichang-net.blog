@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { FAQ } from '../../data/faq.ts';
+const all = FAQ.flatMap((g) => g.items);
+---
+<Base title="机场网络连接常见问题：连不上、没网、卡顿与选择" description={`机场网络常见问题 ${all.length} 条，分为连接失败、连上没网、延迟丢包、设备客户端、Wi-Fi 与运营商、账户订阅、稳定机场选择和测试方法八组。`} crumbs={[{ label: '常见问题' }]}
+  schema={[{ '@type': 'FAQPage', mainEntity: all.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }]}>
+  <PageHead kicker="FAQ" h1="机场网络连接常见问题" lead="回答给出判断思路和下一步，不把“换一家机场”当作默认答案。" />
+  <div class="wrap cols" data-pagefind-body>
+    <div class="read">
+      {FAQ.map((g) => (
+        <section id={g.id}>
+          <h2>{g.group}</h2>
+          {g.items.map((x) => <div style="border-bottom:1px solid var(--line);padding-bottom:8px"><h3>{x.q}</h3><p>{x.a}{x.href && <> <a href={x.href}>延伸阅读：{x.q.replace(/？$/, '')}</a></>}</p></div>)}
+        </section>
+      ))}
+    </div>
+    <aside class="aside" data-pagefind-ignore><section><h2>分组</h2><ul>{FAQ.map((g) => <li><a href={`#${g.id}`}>{g.group}</a></li>)}</ul></section></aside>
+  </div>
+</Base>

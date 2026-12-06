@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Chart from '../../components/Chart.astro';
+import { airports, note, GROUP_LABEL, priceText, CHARTS, entryMonthly } from '../../lib/airports.ts';
+
+export function getStaticPaths() {
+  return airports.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const n = note(a.slug);
+const charts = CHARTS[a.slug] ?? [];
+const groups = Object.keys(GROUP_LABEL).filter((g) => a.plans.some((p) => p.group === g));
+const entry = entryMonthly(a);
+const dated = a.tests.blocks.map((b) => b.date).filter(Boolean).sort();
+const evidence = a.tests.blocks.length ? `现有测试资料 ${a.tests.blocks.length} 组${dated.length ? `（${dated[0]} 至 ${dated.at(-1)}）` : ''}` : '暂无节点测试资料';
+const regionRows = (b: (typeof a.tests.blocks)[number]) => b.regions as any[];
+---
+<Base title={`${a.name}网络研究：套餐、线路与测试记录`} description={`${a.name}研究档案：${entry ? `周期套餐月付 ¥${entry} 起，` : ''}含线路与协议、节点地区、订阅与客户端条件、${evidence}、已知限制和购买前注意事项。含推广链接。`}
+  crumbs={[{ label: '稳定机场', href: '/stable-airports/' }, { label: a.name }]}>
+  <PageHead kicker="品牌研究档案" h1={`${a.name}${a.nameEn && a.nameEn !== a.name ? `（${a.nameEn}）` : ''}网络研究记录`} lead={n.summary} meta={[`站长资料版本 2026-12-05`, evidence, '稳定性评分：待核实（资料不足）']} />
+  <div class="wrap cols" data-pagefind-body>
+    <div class="prose" style="max-width:var(--read)">
+      <div class="notice"><p>本页含<strong>推广链接</strong>。套餐、线路与测试数据来自站长或品牌方资料，本站未独立实测；价格与权益以结算页为准。</p></div>
+
+      <h2>推荐依据与适用人群</h2>
+      <p>{n.basis}</p>
+      <p><strong>较适合：</strong>{n.fit}</p>
+      {a.audience && <p><strong>资料所列适合人群：</strong>{a.audience}</p>}
+
+      <h2>已知限制与购买前注意事项</h2>
+      <ul>{n.cautions.map((c) => <li>{c}</li>)}</ul>
+      {n.conflicts.length > 0 && <><h3>资料中需要核实的出入</h3><ul>{n.conflicts.map((c) => <li>{c}</li>)}</ul></>}
+
+      <h2>套餐与价格</h2>
+      {groups.map((g) => (
+        <>
+          <h3>{GROUP_LABEL[g]}</h3>
+          <div class="table-scroll"><table>
+            <thead><tr><th>套餐</th><th>流量</th><th>价格</th><th>备注</th></tr></thead>
+            <tbody>{a.plans.filter((p) => p.group === g).map((p) => <tr><td>{p.name}</td><td class="num">{p.trafficGB ? `${p.trafficGB} GB${p.perMonth ? '/月' : ''}` : '按需定制'}</td><td class="num">{priceText(p)}</td><td>{p.note || '—'}</td></tr>)}</tbody>
+          </table></div>
+        </>
+      ))}
+      {a.longTermNotes.length > 0 && <p class="small muted">长周期说明：{a.longTermNotes.join('；')}</p>}
+      <h3>流量规则</h3><ul>{a.trafficRules.map((l) => <li>{l}</li>)}</ul>
+      {a.coupon.lines.length > 0 && <><h3>优惠码（以结算页实际生效为准）</h3><ul>{a.coupon.lines.map((l) => <li>{l}</li>)}</ul></>}
+
+      <h2>线路、节点与协议</h2>
+      <ul>{a.networkLines.map((l) => <li>{l.trim()}</li>)}</ul>
+
+      <h2>客户端兼容性与订阅条件</h2>
+      <ul>{a.clients.map((l) => <li>{l}</li>)}</ul>
+      <p class="small muted">另有一份日期为 2026-11-06 的通知称暂停提供第三方订阅链接，与部分品牌资料中的“联系客服获取”并存。购买前请向客服确认当前政策。</p>
+
+      <h2>流媒体与 AI 访问资料</h2>
+      <ul>{a.media.map((l) => <li>{l.trim()}</li>)}</ul>
+
+      <h2>网络研究记录</h2>
+      {a.tests.blocks.length === 0 && <p><span class="tag warn">待核实</span> {a.tests.note || '暂无测试记录'}。在取得可比较的实测资料前，本站不描述它的实际网络表现。</p>}
+      {a.tests.blocks.map((b) => (
+        <section>
+          <h3>{b.kind} · {b.when || '时间见下'}</h3>
+          {regionRows(b).length > 0 ? (
+            <div class="table-scroll"><table>
+              {'speedMBs' in regionRows(b)[0] ? (
+                <><thead><tr><th>地区</th><th>节点数</th><th>速度中位数</th><th>TLS 延迟中位数</th></tr></thead>
+                <tbody>{regionRows(b).map((r) => <tr><td>{r.region}</td><td>{r.nodes}</td><td>{r.speedMBs} MB/s（约 {r.speedMbps} Mbps）</td><td>{r.tlsMs} ms</td></tr>)}</tbody></>
+              ) : (
+                <><thead><tr><th>地区</th><th>节点 / 响应</th><th>客户端延迟均值</th><th>范围</th></tr></thead>
+                <tbody>{regionRows(b).map((r) => <tr><td>{r.region}</td><td>{r.nodes} / {r.responded}</td><td>{r.avgMs == null ? '超时' : `${r.avgMs} ms`}</td><td>{r.avgMs == null ? '—' : `${r.minMs}–${r.maxMs} ms`}</td></tr>)}</tbody></>
+              )}
+            </table></div>
+          ) : null}
+          <details><summary>原始记录文字</summary><ul>{b.lines.map((l) => <li>{l.trim()}</li>)}</ul></details>
+        </section>
+      ))}
+      {charts.map((c) => <Chart {...c} />)}
+
+      <h2>长期连接表现</h2>
+      <p><span class="tag warn">待核实</span> 现有资料没有连续多日的采样，因此本页不给出在线率、稳定性百分比或评分。可参照<a href="/about/#standard">评价标准</a>自己记录。</p>
+
+      <h2>客服、退款与防骗</h2>
+      <ul>{a.support.map((l) => <li>{l}</li>)}</ul>
+
+      <h2>官网入口</h2>
+      <p class="btn-row"><a class="btn" href={a.promoUrl} rel="sponsored nofollow noopener" target="_blank">前往{a.name}官网（推广链接）</a>{a.officialSite && <a href={a.officialSite} rel="nofollow noopener" target="_blank">资料所列官网 {a.officialSite}</a>}</p>
+    </div>
+    <aside class="aside" data-pagefind-ignore>
+      <section><h2>购买前先排查</h2><ul><li><a href="/articles/before-buying-new-airport/">换机场之前如何判断旧机场的问题</a></li><li><a href="/diagnostics/">交互式诊断</a></li></ul></section>
+      <section><h2>对照查看</h2><ul><li><a href="/compare/">套餐与线路比较</a></li><li><a href="/lab/">测试研究</a></li><li><a href="/stable-airports/">稳定机场推荐</a></li></ul></section>
+    </aside>
+  </div>
+</Base>

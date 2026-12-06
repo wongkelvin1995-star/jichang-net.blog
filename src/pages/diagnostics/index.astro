@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Diagnosis from '../../components/Diagnosis.astro';
+import { CAT } from '../../lib/diagnosis.ts';
+---
+<Base title="机场网络诊断：按现象和对照结果缩小故障范围" description="机场网络交互式诊断工具：选择连不上、超时、断线、卡顿等现象，回答换设备、换网络、换节点等对照问题，得到可能原因、已排除因素、下一步检查和需收集的证据。"
+  crumbs={[{ label: '网络诊断' }]}>
+  <PageHead kicker="网络诊断" h1="机场网络诊断：一步步缩小故障范围" lead="诊断靠的是对照：每次只换一个条件，看结果是否改变。回答得越完整，排除得越可靠。" />
+  <div class="wrap cols">
+    <div>
+      <Diagnosis />
+      <div class="prose" data-pagefind-body>
+        <h2>结果里的几种表述是什么意思</h2>
+        <ul>
+          <li><strong>优先排查</strong>：现有回答指向这里的线索较多，不等于已确认。</li>
+          <li><strong>可能原因</strong>：不能排除，但线索较少。</li>
+          <li><strong>已经排除或可能性降低</strong>：仅在你给出的对照条件下成立。</li>
+          <li><strong>证据不足</strong>：对照项做得太少，先补对照再下判断。</li>
+        </ul>
+        <h2>做对照时的三个原则</h2>
+        <ol>
+          <li>一次只改变一个条件：网络、设备、节点三者不要同时换。</li>
+          <li>记录时间：晚间和白天的结果不能混在一起比较。</li>
+          <li>单个节点超时、一次测速、一条报错，都不足以认定某一方出了故障。</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="aside">
+      <section><h2>六类故障来源</h2><ul>{Object.values(CAT).map((c) => <li><a href={c.href}>{c.name}</a></li>)}</ul></section>
+      <section><h2>配套工具</h2><ul><li><a href="/tools/checklist/">对照检查表</a></li><li><a href="/tools/latency-analyzer/">延迟与丢包分析</a></li><li><a href="/tools/report/">客服故障报告</a></li></ul></section>
+    </aside>
+  </div>
+</Base>

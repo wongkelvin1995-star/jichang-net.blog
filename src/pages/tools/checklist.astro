@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+const items = [
+  ['direct', '退出客户端后访问常用国内网站', '基础网络'],
+  ['account', '账户页面：有效期、剩余流量、设备数', '账户与订阅'],
+  ['notice', '官网公告：是否有维护或故障通知', '机场服务端'],
+  ['clock', '系统日期、时间、时区自动同步', '设备与系统'],
+  ['device', '同一账户换另一台设备', '设备 / 客户端'],
+  ['network', '同一设备换手机热点或另一网络', '本地网络 / 运营商'],
+  ['node', '换三个以上不同地区节点', '节点与线路'],
+  ['site', '同一节点访问两个以上不同网站', '分流 / DNS / 目标网站'],
+  ['restart', '重启客户端与路由器后复测', '本地状态'],
+  ['time', '在白天与晚间各记录一次', '时段因素'],
+];
+---
+<Base title="机场网络故障对照检查表（可记录结果并复制）" description="机场网络故障对照检查表：按基础网络、账户、公告、系统时间、换设备、换网络、换节点等步骤记录结果和备注，保存在本机浏览器，可复制为文字发给客服。" crumbs={[{ label: '工具箱', href: '/tools/' }, { label: '对照检查表' }]}>
+  <PageHead kicker="工具二" h1="网络故障对照检查表" lead="按顺序做，每项只记录看到的结果，不急着下结论。记录自动保存在这台设备的浏览器里。" />
+  <div class="wrap" data-pagefind-body>
+    <div class="table-scroll"><table id="check">
+      <thead><tr><th>对照项</th><th>主要检查</th><th style="min-width:9em">结果</th><th style="min-width:14em">备注（时间、现象）</th></tr></thead>
+      <tbody>{items.map(([id, text, area]) => (
+        <tr data-id={id}><td>{text}</td><td>{area}</td>
+          <td><select aria-label={`${text}的结果`}><option value="">未做</option><option>正常</option><option>异常</option><option>结果不一致</option></select></td>
+          <td><input type="text" aria-label={`${text}的备注`} /></td></tr>
+      ))}</tbody>
+    </table></div>
+    <p id="progress" aria-live="polite" class="muted"></p>
+    <div class="btn-row"><button class="btn" id="copy" type="button">复制记录</button><button class="btn ghost" id="clear" type="button">清空</button></div>
+    <p class="small muted">复制前请确认备注里没有账号、IP 或订阅链接；也可以粘贴到<a href="/tools/report/">故障报告生成器</a>自动脱敏。</p>
+  </div>
+</Base>
+<script>
+  import { load, save, copyText } from '../../lib/browser.ts';
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('#check tbody tr')];
+  const sel = (r: Element) => r.querySelector('select')!;
+  const inp = (r: Element) => r.querySelector('input')!;
+  const data = load<Record<string, [string, string]>>('checklist', {});
+  const progress = () => {
+    const done = rows.filter((r) => sel(r).value).length;
+    const bad = rows.filter((r) => sel(r).value === '异常').length;
+    document.getElementById('progress')!.textContent = `已完成 ${done} / ${rows.length} 项，其中异常 ${bad} 项。${done < 4 ? '对照项较少，证据不足。' : ''}`;
+  };
+  const restore = () => { for (const r of rows) { const v = data[r.dataset.id!]; sel(r).value = v?.[0] ?? ''; inp(r).value = v?.[1] ?? ''; } progress(); };
+  document.getElementById('check')!.addEventListener('input', () => {
+    for (const r of rows) data[r.dataset.id!] = [sel(r).value, inp(r).value];
+    save('checklist', data); progress();
+  });
+  document.getElementById('clear')!.addEventListener('click', () => {
+    if (!confirm('清空这张检查表的全部记录？')) return;
+    for (const k of Object.keys(data)) delete data[k];
+    save('checklist', data); restore();
+  });
+  document.getElementById('copy')!.addEventListener('click', (e) => {
+    const text = rows.map((r) => `${r.cells[0]!.textContent!.trim()}：${sel(r).value || '未做'}${inp(r).value ? `（${inp(r).value}）` : ''}`).join('\n');
+    copyText(text, e.currentTarget as HTMLButtonElement);
+  });
+  restore();
+</script>

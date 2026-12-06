@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { SITE, CATEGORY_LABEL } from '../../data/site.ts';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((a) => ({ params: { slug: a.id }, props: { a, all } }));
+}
+const { a, all } = Astro.props;
+const d = a.data;
+const { Content } = await render(a);
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const related = d.related.map((id) => all.find((x) => x.id === id)).filter((x) => !!x);
+const i = all.findIndex((x) => x.id === a.id);
+const prev = all[i - 1], next = all[i + 1];
+const url = new URL(`/articles/${a.id}/`, SITE.url).href;
+---
+<Base title={d.seoTitle} description={d.description} ogType="article" lastmod={iso(d.dateModified)}
+  crumbs={[{ label: '网络研究', href: '/articles/' }, { label: d.title }]}
+  schema={[{ '@type': d.technical ? 'TechArticle' : 'Article', headline: d.title, description: d.description, inLanguage: 'zh-CN', datePublished: iso(d.datePublished), dateModified: iso(d.dateModified), author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name }, mainEntityOfPage: url, image: `${SITE.url}/og.png` }]}>
+  <PageHead kicker={CATEGORY_LABEL[d.category]} h1={d.title} meta={[`发布 ${iso(d.datePublished)}`, `更新 ${iso(d.dateModified)}`, `最后核对 ${iso(d.lastVerifiedAt)}`]} />
+  <div class="wrap cols" data-pagefind-body>
+    <div>
+      <article class="prose"><Content /></article>
+      <section data-pagefind-ignore>
+        <h2>资料来源</h2>
+        <ul class="small">{d.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener">{s.label}</a> : s.label}</li>)}</ul>
+        <p class="small muted">本文是排查方法与原理说明，不包含本站亲测结论。发现错误请见<a href="/about/#correction">纠错说明</a>。</p>
+        <h3>更新记录</h3>
+        <ul class="small">{d.updateHistory.map((h) => <li>{iso(h.date)}：{h.note}</li>)}</ul>
+        <p class="btn-row small">{prev && <a href={`/articles/${prev.id}/`}>← {prev.data.title}</a>}</p>
+        <p class="btn-row small">{next && <a href={`/articles/${next.id}/`}>下一篇：{next.data.title} →</a>}</p>
+      </section>
+    </div>
+    <aside class="aside" data-pagefind-ignore>
+      <section><h2>相关研究</h2><ul>{related.map((r) => <li><a href={`/articles/${r!.id}/`}>{r!.data.title}</a></li>)}</ul></section>
+      <section><h2>动手排查</h2><ul><li><a href="/diagnostics/">交互式诊断</a></li><li><a href="/tools/checklist/">对照检查表</a></li><li><a href="/tools/latency-analyzer/">延迟与丢包分析</a></li></ul></section>
+    </aside>
+  </div>
+</Base>

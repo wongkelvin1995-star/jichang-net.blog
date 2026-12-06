@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { airports, testStatus } from '../../lib/airports.ts';
+const count = (f: (a: (typeof airports)[number]) => boolean) => airports.filter(f).length;
+const rows: [string, number, string][] = [
+  ['有分时段节点延迟记录', count((a) => testStatus(a).broadband), '单次、客户端延迟，分属不同时段'],
+  ['有站长单节点测试', count((a) => testStatus(a).owner), '工具与节点各不相同'],
+  ['有品牌方提供测试', count((a) => testStatus(a).brand), '测试线路带宽远高于家庭宽带'],
+  ['暂无任何测试资料', count((a) => a.tests.blocks.length === 0), '网络表现待核实'],
+  ['有连续多日采样', 0, '尚无'],
+];
+const weights = [['长期连接可用性', 25], ['不同时段网络表现', 20], ['丢包及延迟波动', 15], ['网络环境兼容性', 10], ['中断及恢复表现', 10], ['服务维护与故障通知', 10], ['套餐透明度及售后服务', 10]];
+---
+<Base title="2026 年度稳定机场研究报告：证据覆盖与评分状态" description={`2026 年度稳定机场研究：汇总 ${airports.length} 家机场的测试资料覆盖情况、评价权重与评分条件。结论是现有资料不足以做稳定性排名，并说明下一步需要采集什么。`}
+  crumbs={[{ label: '稳定机场', href: '/stable-airports/' }, { label: '2026 年度研究' }]}>
+  <PageHead kicker="年度研究" h1="2026 年度稳定机场研究：目前能说什么、不能说什么" lead="本年度结论：现有资料可以帮助筛选要试用的对象，但不足以排出稳定性名次。" meta={['内容年份 2026', '首次发布 2026-12-05', '最后核对 2026-12-05']} />
+  <div class="wrap"><div class="prose" data-pagefind-body>
+    <h2>资料覆盖情况</h2>
+    <div class="table-scroll"><table><thead><tr><th>证据类型</th><th>品牌数 / {airports.length}</th><th>局限</th></tr></thead>
+      <tbody>{rows.map(([k, v, m]) => <tr><td>{k}</td><td class="num">{v}</td><td>{m}</td></tr>)}</tbody></table></div>
+    <h2>评价权重与评分条件</h2>
+    <div class="table-scroll"><table><thead><tr><th>维度</th><th>权重</th><th>2026 年状态</th></tr></thead>
+      <tbody>{weights.map(([k, w]) => <tr><td>{k}</td><td class="num">{w}%</td><td>{k === '套餐透明度及售后服务' ? '有书面资料，缺少售后实测' : '资料不足'}</td></tr>)}</tbody></table></div>
+    <p>只有当同一方法、同一环境下积累到足够的跨日记录时才评分，具体门槛见<a href="/about/#standard">评价标准</a>。</p>
+    <h2>可以确认的几点观察</h2>
+    <ul>
+      <li>时段记录显示单次测试中也会出现个别节点超时，单节点超时不能代表整个服务。</li>
+      <li>同一品牌的客户端延迟很低与某次晚高峰下载很低可以同时存在（见<a href="/airports/lingdongyun/">灵动云档案</a>），延迟不能代替速度。</li>
+      <li>多份资料内部或与测试记录之间存在节点数出入，下单前值得向客服确认。</li>
+      <li>长周期与年付小包单价更低，但退款条件普遍需要咨询客服或限制较多。</li>
+    </ul>
+    <h2>读者的选择步骤</h2>
+    <ol>
+      <li>先<a href="/diagnostics/">排查现有问题</a>，确认换服务能否解决。</li>
+      <li>用<a href="/tools/plan-matcher/">匹配工具</a>按需求筛出两三家。</li>
+      <li>月付或最小套餐试用，在自己的网络上覆盖白天与晚间至少数天。</li>
+      <li>用<a href="/tools/stability-log/">测试记录工具</a>保存数据，再决定是否延长周期。</li>
+    </ol>
+    <h2>下一次更新需要的资料</h2>
+    <ul><li>同一设备、运营商、方法下的连续多日记录。</li><li>浪网 22–23 点节点图，以及尚无测试的品牌资料。</li><li>经脱敏的真实故障与恢复记录。</li></ul>
+    <p><a href="/articles/stable-airport-guide-2026/">方法篇：2026 年度机场网络稳定性研究与选择指南</a> · <a href="/updates/">更新记录</a></p>
+  </div></div>
+</Base>

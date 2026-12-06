@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { METHODS } from '../../lib/stability.ts';
+---
+<Base title="网络稳定性测试记录比较工具：按时段、网络和节点汇总" description="记录多次机场网络测试的时间、网络、节点、测试方法、延迟、丢包、下载速度与断线次数，按时段、网络或节点分组比较，数据保存在本机，可导出 CSV。" crumbs={[{ label: '工具箱', href: '/tools/' }, { label: '稳定性记录比较' }]}>
+  <PageHead kicker="工具四" h1="网络稳定性测试记录比较工具" lead="一次测速说明不了稳定性。把多天、多时段的记录积累起来，才看得出规律。" />
+  <div class="wrap" data-pagefind-body>
+    <form id="form" class="panel">
+      <div class="form-grid">
+        <div><label for="date">日期</label><input id="date" name="date" type="date" required /></div>
+        <div><label for="time">时间（本地）</label><input id="time" name="time" type="time" required /></div>
+        <div><label for="network">网络（运营商 / 类型）</label><input id="network" name="network" required maxlength="40" /></div>
+        <div><label for="node">节点或地区</label><input id="node" name="node" required maxlength="40" /></div>
+        <div><label for="method">测试方法</label><select id="method" name="method">{Object.entries(METHODS).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+        <div><label for="latency">延迟 ms</label><input id="latency" name="latency" type="number" min="0" step="any" /></div>
+        <div><label for="loss">丢包 %</label><input id="loss" name="loss" type="number" min="0" max="100" step="any" /></div>
+        <div><label for="down">下载 Mbps</label><input id="down" name="down" type="number" min="0" step="any" /></div>
+        <div><label for="disconnects">断线次数</label><input id="disconnects" name="disconnects" type="number" min="0" step="1" /></div>
+      </div>
+      <button class="btn" type="submit">添加记录</button>
+    </form>
+    <div class="btn-row" style="margin:20px 0 8px">
+      <label for="by">分组方式</label><select id="by" style="width:auto"><option value="period">时段</option><option value="network">网络</option><option value="node">节点</option></select>
+      <button class="btn ghost" id="export" type="button">导出 CSV</button><button class="btn ghost" id="clear" type="button">清空全部</button>
+    </div>
+    <h2>分组汇总</h2>
+    <div class="table-scroll"><table><thead><tr><th>方法</th><th>分组</th><th>记录 / 天数</th><th>延迟中位数</th><th>平均丢包</th><th>下载中位数</th><th>断线合计</th><th>样本</th></tr></thead><tbody id="summary"></tbody></table></div>
+    <h2>原始记录</h2>
+    <div class="table-scroll"><table><thead><tr><th>日期时间</th><th>网络</th><th>节点</th><th>方法</th><th>延迟</th><th>丢包</th><th>下载</th><th>断线</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="small muted">不同测试方法始终分开汇总。某组达到 9 条且覆盖 3 天以上时标为“可初步比较”，这是本工具的最低门槛，不是统计显著性保证。</p>
+  </div>
+</Base>
+<script>
+  import { load, save } from '../../lib/browser.ts';
+  import { summarize, toCSV, METHODS, type Rec } from '../../lib/stability.ts';
+  let records = load<Rec[]>('stability', []);
+  if (!Array.isArray(records)) records = [];
+  const form = document.getElementById('form') as HTMLFormElement;
+  const by = document.getElementById('by') as HTMLSelectElement;
+  const cell = (v: unknown) => { const td = document.createElement('td'); td.textContent = v == null || v === '' ? '—' : String(v); return td; };
+  const fill = (id: string, rows: HTMLTableRowElement[], cols: number) => {
+    const body = document.getElementById(id)!;
+    if (!rows.length) { const tr = document.createElement('tr'), td = cell('还没有记录'); td.colSpan = cols; tr.append(td); rows = [tr]; }
+    body.replaceChildren(...rows);
+  };
+  const render = () => {
+    fill('summary', summarize(records, by.value as 'period').map((g) => {
+      const tr = document.createElement('tr');
+      tr.append(...[METHODS[g.method], g.label, `${g.count} / ${g.days}`, g.latencyMedian, g.lossMean, g.downMedian, g.disconnects, g.enough ? '可初步比较' : '样本不足'].map(cell));
+      return tr;
+    }), 8);
+    fill('rows', records.map((r, i) => {
+      const tr = document.createElement('tr');
+      tr.append(...[`${r.date} ${r.time}`, r.network, r.node, METHODS[r.method], r.latency, r.loss, r.down, r.disconnects].map(cell));
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = '删除';
+      b.onclick = () => { records.splice(i, 1); save('stability', records); render(); };
+      const td = document.createElement('td'); td.append(b); tr.append(td);
+      return tr;
+    }), 9);
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const s = (k: string) => String(d.get(k) ?? '').trim();
+    const n = (k: string) => (s(k) === '' ? null : Number(s(k)));
+    records.push({ date: s('date'), time: s('time'), network: s('network'), node: s('node'), method: s('method'), latency: n('latency'), loss: n('loss'), down: n('down'), disconnects: n('disconnects') });
+    save('stability', records); render();
+    for (const k of ['latency', 'loss', 'down', 'disconnects']) (form.elements.namedItem(k) as HTMLInputElement).value = '';
+  });
+  by.addEventListener('change', render);
+  document.getElementById('export')!.addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob(['﻿' + toCSV(records)], { type: 'text/csv;charset=utf-8' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'network-records.csv' });
+    a.click(); URL.revokeObjectURL(url);
+  });
+  document.getElementById('clear')!.addEventListener('click', () => { if (confirm('删除本机保存的全部测试记录？')) { records = []; save('stability', records); render(); } });
+  const now = new Date(), p = (x: number) => String(x).padStart(2, '0');
+  (document.getElementById('date') as HTMLInputElement).value = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+  (document.getElementById('time') as HTMLInputElement).value = `${p(now.getHours())}:${p(now.getMinutes())}`;
+  render();
+</script>

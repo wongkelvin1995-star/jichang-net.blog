@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base title="页面不存在（404）" description="你访问的页面不存在或已移动，可从网络诊断、连接问题专题或站内搜索继续查找需要的内容。" noindex>
+  <PageHead kicker="404" h1="这个页面不存在" lead="地址可能输错了，或内容已经移动。" />
+  <div class="wrap"><p class="btn-row"><a class="btn" href="/">回到首页</a><a href="/diagnostics/">网络诊断</a><a href="/search/">站内搜索</a></p></div>
+</Base>

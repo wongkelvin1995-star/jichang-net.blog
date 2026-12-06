@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+---
+<Base title="站内全文搜索" description="搜索机场网络站内的故障专题、研究文章、案例、品牌档案与常见问题，按现象、报错或品牌名称查找。" noindex crumbs={[{ label: '搜索' }]}>
+  <PageHead h1="站内搜索" lead="输入现象、报错文字、设备或品牌名称。" />
+  <div class="wrap"><div class="read">
+    <form id="form" role="search" class="btn-row" style="flex-wrap:nowrap">
+      <input id="q" name="q" type="search" aria-label="搜索关键词" placeholder="例如：节点超时" />
+      <button class="btn" type="submit" style="white-space:nowrap">搜索</button>
+    </form>
+    <p id="status" aria-live="polite" class="muted"></p>
+    <ul class="list" id="results"></ul>
+  </div></div>
+</Base>
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const status = document.getElementById('status')!;
+  const list = document.getElementById('results')!;
+  let engine: any;
+  let seq = 0;
+  async function run() {
+    const term = q.value.trim(), mine = ++seq;
+    list.replaceChildren();
+    if (!term) { status.textContent = ''; return; }
+    status.textContent = '搜索中…';
+    try {
+      const path = '/pagefind/pagefind.js';
+      engine ??= await import(/* @vite-ignore */ path);
+      const found = await engine.search(term);
+      const data = await Promise.all(found.results.slice(0, 20).map((r: any) => r.data()));
+      if (mine !== seq) return;
+      status.textContent = found.results.length ? `找到 ${found.results.length} 个页面` : '没有找到，换个更短的关键词试试。';
+      list.replaceChildren(...data.map((d: any) => {
+        const li = document.createElement('li'), a = document.createElement('a'), p = document.createElement('p');
+        a.className = 'item-title'; a.href = d.url; a.textContent = d.meta.title ?? d.url;
+        // Pagefind 摘要只含自身生成的 <mark> 标记与已转义正文
+        p.innerHTML = d.excerpt;
+        li.append(a, p); return li;
+      }));
+    } catch {
+      status.textContent = '搜索索引不可用（仅在正式构建后生成）。';
+    }
+  }
+  document.getElementById('form')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    history.replaceState(null, '', q.value ? `?q=${encodeURIComponent(q.value)}` : location.pathname);
+    run();
+  });
+  q.value = new URLSearchParams(location.search).get('q') ?? '';
+  run();
+</script>

@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+interface Props { file: string; alt: string }
+const { file, alt } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/tests/*.png', { eager: true });
+const img = images[`../assets/tests/${file}`]?.default;
+if (!img) throw new Error(`缺少测试图 ${file}`);
+---
+<figure>
+  <a href={img.src} target="_blank" rel="noopener" aria-label={`查看原尺寸：${alt}`}>
+    <Image src={img} alt={alt} widths={[480, 900, 1400]} sizes="(max-width: 800px) 100vw, 640px" format="webp" loading="lazy" />
+  </a>
+  <figcaption>{alt}。资料来源：站长提供，点击查看大图。</figcaption>
+</figure>

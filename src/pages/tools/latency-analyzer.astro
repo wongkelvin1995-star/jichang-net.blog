@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+---
+<Base title="延迟与丢包数据分析工具：解析 ping 输出与延迟记录" description="粘贴 Windows、macOS、Linux 的 ping 输出，或一组延迟读数，本地计算无回应比例、最小值、中位数、均值、P95、标准差与相邻抖动。本工具不发起任何网络请求。" crumbs={[{ label: '工具箱', href: '/tools/' }, { label: '延迟与丢包分析' }]}>
+  <PageHead kicker="工具三" h1="延迟与丢包数据分析工具" lead="数据来自你自己的测试记录。网页不能发送 ICMP，因此这里只做分析，不做探测。" />
+  <div class="wrap" data-pagefind-body><div class="read">
+    <label for="input">粘贴 ping 输出，或用空格、逗号分隔的延迟读数（超时写“超时”或 timeout）</label>
+    <textarea id="input" spellcheck="false" placeholder="例如：42 45 43 超时 120 44"></textarea>
+    <div class="btn-row" style="margin:12px 0"><button class="btn" id="run" type="button">分析</button><button class="btn ghost" id="demo" type="button">填入示例数据</button><button class="btn ghost" id="clear" type="button">清空</button></div>
+    <div id="out" aria-live="polite"></div>
+    <h2>怎么读这些数字</h2>
+    <ul>
+      <li><strong>无回应比例</strong>：这组样本中没有收到回应的次数占比。目标主机可能限制 ICMP，单看它不能认定链路丢包。</li>
+      <li><strong>中位数与 P95</strong>：中位数代表典型情况，P95 反映偶发的慢请求。</li>
+      <li><strong>抖动</strong>：本工具定义为相邻两次有回应样本的延迟差绝对值平均，与 RTP（RFC 3550）的平滑算法不同。</li>
+      <li>客户端节点延迟、ICMP ping、网页访问耗时是不同的测量，不要混在同一组里分析。</li>
+      <li>样本少于 30 个时，比例和分位数波动很大。</li>
+    </ul>
+    <p>Windows 示例命令（把目标换成你要测试的主机）：</p>
+    <div class="prose"><pre><code>ping -n 50 example.com</code></pre></div>
+  </div></div>
+</Base>
+<script>
+  import { analyze } from '../../lib/latency.ts';
+  const input = document.getElementById('input') as HTMLTextAreaElement;
+  const out = document.getElementById('out')!;
+  const run = () => {
+    const s = analyze(input.value);
+    out.replaceChildren();
+    if (!s.sent) { out.textContent = '没有识别到样本。请检查是否粘贴了 ping 回复行或延迟数字。'; return; }
+    const dl = document.createElement('dl'); dl.className = 'stat-row';
+    const ms = (v: number | null) => (v == null ? '—' : `${v} ms`);
+    for (const [k, v] of [['样本数', s.sent], ['有回应', s.received], ['无回应比例', `${s.lossPct}%`], ['最小', ms(s.min)], ['中位数', ms(s.median)], ['均值', ms(s.mean)], ['P95', ms(s.p95)], ['最大', ms(s.max)], ['标准差', ms(s.stdev)], ['相邻抖动', ms(s.jitter)]] as const) {
+      const d = document.createElement('div'), t = document.createElement('dt'), n = document.createElement('dd');
+      t.textContent = k; n.textContent = String(v); d.append(t, n); dl.append(d);
+    }
+    const notes: string[] = [s.mode === 'ping' ? '按 ping 输出解析，统计汇总行已忽略。' : '按数值列表解析。'];
+    if (s.sent < 30) notes.push('样本少于 30 个，结论仅供参考。');
+    if (s.lost === s.sent) notes.push('全部无回应：可能是目标屏蔽 ICMP，也可能是链路不通，需要换目标对照。');
+    if (s.median != null && s.p95 != null && s.p95 > s.median * 2) notes.push('P95 超过中位数两倍，存在明显的偶发高延迟。');
+    const p = document.createElement('p'); p.textContent = notes.join(' ');
+    out.append(dl, p);
+  };
+  document.getElementById('run')!.addEventListener('click', run);
+  document.getElementById('demo')!.addEventListener('click', () => { input.value = '42 45 43 超时 120 44 46 41 超时 43 44 180 42'; run(); });
+  document.getElementById('clear')!.addEventListener('click', () => { input.value = ''; out.replaceChildren(); });
+</script>

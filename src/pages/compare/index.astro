@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { airports, flatPlans, GROUP_LABEL, PERIOD_LABEL, testStatus } from '../../lib/airports.ts';
+const plans = flatPlans();
+const unit = (p: (typeof plans)[number]) => {
+  if (!p.gb) return null;
+  const v = p.group === 'nonExpiring' ? p.prices.once : p.prices.monthly ?? (p.prices.annual ? p.prices.annual / 12 : p.prices.once);
+  return v ? Math.round((v / p.gb) * 1000) / 1000 : null;
+};
+---
+<Base title="机场套餐与线路比较：价格、流量、协议和证据状态" description={`${airports.length} 家机场共 ${plans.length} 个套餐的价格、流量、计费周期、协议与线路资料对照，可按品牌和套餐类型筛选。单位价格按资料标价计算，不代表稳定性。含推广链接。`}
+  crumbs={[{ label: '稳定机场', href: '/stable-airports/' }, { label: '套餐与线路比较' }]}>
+  <PageHead kicker="比较" h1="机场套餐与线路比较" lead="价格来自站长资料（版本 2026-12-05），以结算页为准。未计入优惠码。" />
+  <div class="wrap" data-pagefind-body>
+    <h2>线路、协议与测试资料</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>品牌</th><th>线路资料</th><th>协议</th><th>时段记录</th><th>其他测试</th></tr></thead>
+      <tbody>{airports.map((a) => { const s = testStatus(a); return <tr><th scope="row"><a href={`/airports/${a.slug}/`}>{a.name}</a></th><td style="min-width:16em">{a.lineType || '分地区或分档位，见档案'}</td><td>{a.protocols.join('、')}</td><td>{s.broadband ? '有' : '无'}</td><td>{[s.owner && '站长', s.brand && '品牌方'].filter(Boolean).join('、') || '无'}</td></tr>; })}</tbody>
+    </table></div>
+
+    <h2 id="plans">全部套餐</h2>
+    <div class="form-grid" id="filters">
+      <div><label for="f-brand">品牌</label><select id="f-brand"><option value="">全部</option>{airports.map((a) => <option value={a.slug}>{a.name}</option>)}</select></div>
+      <div><label for="f-group">套餐类型</label><select id="f-group"><option value="">全部</option>{Object.entries(GROUP_LABEL).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+      <div><label for="f-gb">流量至少（GB）</label><input id="f-gb" type="number" min="0" step="10" inputmode="numeric" /></div>
+      <div><label for="f-sort">排序</label><select id="f-sort"><option value="order">名单顺序</option><option value="unit">单位价格从低到高</option><option value="gb">流量从高到低</option></select></div>
+    </div>
+    <p class="small muted" id="f-count" aria-live="polite">共 {plans.length} 条</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>品牌</th><th>套餐</th><th>类型</th><th>流量</th><th>价格</th><th>单位价格</th></tr></thead>
+      <tbody id="rows">{plans.map((p, i) => { const u = unit(p); return (
+        <tr data-brand={p.slug} data-group={p.group} data-gb={p.gb ?? 0} data-unit={u ?? 999} data-i={i}>
+          <td><a href={`/airports/${p.slug}/`}>{p.brand}</a></td><td>{p.name}</td><td>{GROUP_LABEL[p.group]}</td>
+          <td class="num">{p.gb ? `${p.gb} GB${p.group === 'nonExpiring' ? '' : '/月'}` : '定制'}</td>
+          <td class="num">{Object.entries(p.prices).map(([k, v]) => `${PERIOD_LABEL[k]} ¥${v}`).join(' ｜ ')}</td>
+          <td class="num">{u ? `¥${u}/GB` : '—'}</td>
+        </tr>); })}</tbody>
+    </table></div>
+    <p class="small muted">单位价格算法：周期套餐按月付价除以每月流量；仅有年付的按年付价除以 12 个月；不限时包按总价除以总流量。两种口径不宜直接混比。</p>
+  </div>
+</Base>
+<script>
+  const body = document.getElementById('rows')!;
+  const rows = [...body.querySelectorAll<HTMLTableRowElement>('tr')];
+  const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
+  const apply = () => {
+    let n = 0;
+    for (const r of rows) {
+      const ok = (!v('f-brand') || r.dataset.brand === v('f-brand')) && (!v('f-group') || r.dataset.group === v('f-group')) && Number(r.dataset.gb) >= Number(v('f-gb') || 0);
+      r.hidden = !ok; if (ok) n++;
+    }
+    const s = v('f-sort');
+    body.append(...[...rows].sort((a, b) => s === 'unit' ? Number(a.dataset.unit) - Number(b.dataset.unit) : s === 'gb' ? Number(b.dataset.gb) - Number(a.dataset.gb) : Number(a.dataset.i) - Number(b.dataset.i)));
+    document.getElementById('f-count')!.textContent = n ? `共 ${n} 条` : '没有符合条件的套餐，请放宽筛选';
+  };
+  document.getElementById('filters')!.addEventListener('input', apply);
+  apply();
+</script>

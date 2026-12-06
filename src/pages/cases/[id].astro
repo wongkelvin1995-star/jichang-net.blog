@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { cases } from '../../data/cases.ts';
+import { CAT } from '../../lib/diagnosis.ts';
+
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { id: c.id.toLowerCase() }, props: { c } }));
+}
+const { c } = Astro.props;
+const rows: [string, string][] = [
+  ['故障编号', c.id], ['故障现象', c.symptom], ['发生时间及时区', c.occurredAt], ['设备系统', c.os], ['客户端版本', c.clientVersion],
+  ['网络类型', c.networkType], ['运营商', c.isp], ['涉及机场', c.airport], ['报错信息', c.error],
+  ['可能原因', c.likelyCause], ['已确认原因', c.confirmedCause], ['解决结果', c.resolution], ['资料来源', c.source],
+];
+const label = c.kind === 'real' ? '真实案例' : '假设场景示例';
+const short = c.title.replace('假设场景：', '');
+---
+<Base title={`${short}（${c.id} ${label}）`} description={`${label} ${c.id}：${c.symptom}记录已做排查、对照结果、可能原因与证据边界，供读者参照排查自己的机场网络问题。`} crumbs={[{ label: '故障案例', href: '/cases/' }, { label: c.id }]}>
+  <PageHead kicker={`${label} · ${CAT[c.category].name}`} h1={short} />
+  <div class="wrap cols" data-pagefind-body>
+    <div>
+      {c.kind === 'hypothetical' && <div class="notice"><p>本页是假设场景，不是任何用户的真实经历，也不指向任何机场。</p></div>}
+      <div class="table-scroll"><table><tbody>{rows.map(([k, v]) => <tr><th scope="row" style="width:9em">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+      <h2>已执行排查</h2><ul>{c.checks.map((x) => <li>{x}</li>)}</ul>
+      <h2>对照实验结果</h2><ul>{c.controls.map((x) => <li>{x}</li>)}</ul>
+      <h2>这个场景说明什么</h2><p>{c.lesson}</p>
+    </div>
+    <aside class="aside" data-pagefind-ignore>
+      <section><h2>继续排查</h2><ul><li><a href={CAT[c.category].href}>{CAT[c.category].name}专题</a></li><li><a href="/diagnostics/">交互式诊断</a></li><li><a href="/tools/checklist/">对照检查表</a></li></ul></section>
+      <section><h2>其他场景</h2><ul>{cases.filter((x) => x.id !== c.id).slice(0, 5).map((x) => <li><a href={`/cases/${x.id.toLowerCase()}/`}>{x.title.replace('假设场景：', '')}</a></li>)}</ul></section>
+    </aside>
+  </div>
+</Base>

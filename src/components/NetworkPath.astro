@@ -1,0 +1,15 @@
+---
+const hops = [
+  ['设备与系统', '/devices/', '时间、系统代理、权限'],
+  ['客户端', '/clients/', '版本、模式、配置'],
+  ['本地网络', '/local-network/', 'Wi-Fi、路由器、移动网络'],
+  ['运营商线路', '/isp/', '跨网路径、拥堵'],
+  ['账户与订阅', '/account/', '有效期、流量、设备数'],
+  ['机场服务端', '/service-status/', '入口、节点、维护'],
+  ['目标网站', '/dns/', '域名解析、出口限制'],
+];
+---
+<ol class="path" aria-label="一次访问经过的环节">
+  {hops.map(([name, href, hint]) => <li><a href={href}>{name}</a><span>{hint}</span></li>)}
+</ol>
+<p class="small muted" style="margin-top:10px">示意图：访问请求大致依次依赖这些环节（账户状态决定能否通过机场入口）。任何一环异常，表现都可能是“连不上”。</p>

@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+const fields: [string, string, string][] = [
+  ['time', '问题开始时间与时区', '例如 12 月 3 日 21:10，北京时间，持续中'],
+  ['symptom', '故障现象', '例如 香港节点全部超时，日本节点正常'],
+  ['os', '设备与系统版本', '例如 Windows 11'],
+  ['client', '客户端名称与版本', ''],
+  ['network', '网络类型与运营商', '例如 家庭宽带'],
+  ['plan', '套餐状态（不要写账号）', '例如 有效期内，流量剩余约一半'],
+  ['nodes', '涉及节点', ''],
+];
+---
+<Base title="客服故障报告生成器：整理排查证据并自动脱敏" description="填写时间、设备、网络、节点、对照结果和报错日志，生成条理清楚的客服故障报告，自动遮盖 IP、订阅链接、邮箱、令牌等敏感内容。本地生成，由你自行复制提交。" crumbs={[{ label: '工具箱', href: '/tools/' }, { label: '客服故障报告' }]}>
+  <PageHead kicker="工具六" h1="客服故障报告生成器" lead="一份写清时间、环境和对照结果的报告，比一句“又连不上了”更容易得到有效答复。" />
+  <div class="wrap" data-pagefind-body><div class="read">
+    <form id="form">
+      <div class="form-grid">{fields.map(([id, label, ph]) => <div><label for={id}>{label}</label><input id={id} name={id} placeholder={ph} /></div>)}</div>
+      <p><label for="controls">已做过的对照与结果</label><textarea id="controls" name="controls" placeholder="换手机热点：同样异常&#10;另一台设备：同样异常"></textarea></p>
+      <p><label for="log">错误提示或日志片段</label><textarea id="log" name="log" spellcheck="false"></textarea></p>
+      <div class="btn-row"><button class="btn" type="submit">生成脱敏报告</button><button class="btn ghost" type="reset">清空</button></div>
+    </form>
+    <div id="result" hidden>
+      <h2>生成结果（可继续手动修改）</h2>
+      <p id="hits" class="notice" aria-live="polite"></p>
+      <textarea id="output" style="min-height:340px" aria-label="脱敏后的故障报告"></textarea>
+      <p><button class="btn" id="copy" type="button">复制报告</button></p>
+    </div>
+    <p class="small muted">自动脱敏基于格式匹配，不能识别所有敏感内容（例如姓名、订单号、截图）。提交前请逐行检查，并只通过服务商官网公布的渠道发送。内容不会保存或上传。</p>
+  </div></div>
+</Base>
+<script>
+  import { redact } from '../../lib/redact.ts';
+  import { copyText } from '../../lib/browser.ts';
+  const form = document.getElementById('form') as HTMLFormElement;
+  const result = document.getElementById('result')!;
+  const output = document.getElementById('output') as HTMLTextAreaElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const lines = ['【网络故障报告】'];
+    for (const el of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')) {
+      const label = form.querySelector(`label[for="${el.id}"]`)!.textContent;
+      const v = String(d.get(el.name) ?? '').trim() || '未提供';
+      lines.push(el.tagName === 'TEXTAREA' ? `\n${label}：\n${v}` : `${label}：${v}`);
+    }
+    lines.push('\n请协助确认：服务端是否有已知异常；如需进一步测试请告知步骤。');
+    const r = redact(lines.join('\n'));
+    output.value = r.text;
+    const hits = Object.entries(r.hits).map(([k, n]) => `${k} ${n} 处`);
+    document.getElementById('hits')!.textContent = hits.length ? `已自动遮盖：${hits.join('、')}。仍请人工复核。` : '未匹配到可识别的敏感格式。仍请人工复核。';
+    result.hidden = false;
+    result.scrollIntoView({ behavior: 'smooth' });
+  });
+  form.addEventListener('reset', () => { result.hidden = true; output.value = ''; });
+  // 复制前再过一遍脱敏，防止手动编辑时粘回敏感内容
+  document.getElementById('copy')!.addEventListener('click', (e) => { output.value = redact(output.value).text; copyText(output.value, e.currentTarget as HTMLButtonElement); });
+</script>

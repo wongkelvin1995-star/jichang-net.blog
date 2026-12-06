@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { airports, note, entryMonthly, testStatus } from '../../lib/airports.ts';
+const nonExpiring = airports.filter((a) => a.plans.some((p) => p.group === 'nonExpiring'));
+const untested = airports.filter((a) => a.tests.blocks.length === 0);
+---
+<Base title="稳定机场推荐：依据、限制与测试证据" description={`稳定机场推荐栏目：站长推荐名单 ${airports.length} 家，逐一列出推荐依据、适用人群、套餐限制和测试证据状态。资料不足时不评分，推荐顺序不代表稳定性排名，含推广链接。`}
+  crumbs={[{ label: '稳定机场' }]}>
+  <PageHead kicker="稳定机场研究" h1="稳定机场推荐：先看证据，再看价格" lead="目前的资料不足以给任何一家打稳定性分数。这里告诉你每家有什么证据、缺什么，以及哪类需求可以从哪家开始自己验证。" meta={['最后核对 2026-12-05', '含推广链接']} />
+  <div class="wrap" data-pagefind-body>
+    <div class="notice"><p>列表顺序是<strong>站长推荐顺序</strong>，不是客观稳定性排名。所有官网入口均为推广链接。换机场之前，建议先用<a href="/diagnostics/">诊断工具</a>确认问题是否真的在服务端。</p></div>
+
+    <h2>按使用场景查看证据</h2>
+    <div class="grid">
+      <div class="entry"><h3 id="daily">日常使用</h3><p>先按流量和预算缩小范围，用月付验证自己的网络。</p><ul><li><a href="/tools/plan-matcher/">套餐匹配工具</a></li><li><a href="/compare/">全部套餐比较</a></li></ul></div>
+      <div class="entry"><h3 id="peak">晚高峰表现</h3><p>仅有两份晚间资料来自站长记录，且结论方向不同。</p><ul><li><a href="/airports/lingdongyun/">灵动云</a>：11-29 20–21 点延迟记录全部有读数；10-28 晚高峰下载仅 7–13 Mbps</li><li><a href="/airports/flyv/">飞V</a>：17–18 点（高峰启动段）延迟记录</li></ul></div>
+      <div class="entry"><h3 id="latency">低延迟与低波动</h3><p>只有单次客户端延迟读数，无法评价波动。不同日期、时段的读数不能直接排名。</p><ul><li><a href="/lab/">查看各时段记录</a></li><li><a href="/tools/stability-log/">自己积累多次记录</a></li></ul></div>
+      <div class="entry"><h3 id="compat">多网络环境兼容</h3><p><span class="tag warn">待核实</span> 缺少同一方法下多运营商的对照资料。请在宽带与手机网络各试一次再决定。</p><ul><li><a href="/isp/">运营商网络研究</a></li></ul></div>
+      <div class="entry"><h3 id="long">长期使用</h3><p><span class="tag warn">待核实</span> 没有任何品牌提供连续采样数据。长周期折扣大，但风险也更集中。</p><ul><li><a href="/articles/long-term-line-performance/">如何理解长期连接表现</a></li><li><a href="/stable-airports/2026/">2026 年度研究</a></li></ul></div>
+      <div class="entry"><h3 id="backup">备用机场注意事项</h3><p>有不限时流量包的品牌 {nonExpiring.length} 家。“不限时”指流量不过期，不保证服务长期存续。</p><ul>{nonExpiring.slice(0, 5).map((a) => <li><a href={`/airports/${a.slug}/`}>{a.name}</a></li>)}<li><a href="/tools/plan-matcher/">查看全部一次性套餐</a></li></ul></div>
+    </div>
+
+    <h2>推荐名单与证据状态</h2>
+    <p class="muted small">“有”表示资料中存在该类记录，不表示结果好坏。暂无任何测试资料的有 {untested.length} 家。</p>
+    <ul class="list">
+      {airports.map((a) => {
+        const n = note(a.slug); const s = testStatus(a); const e = entryMonthly(a);
+        return (
+          <li id={a.slug}>
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              <span class="mono-mark" aria-hidden="true">{n.mono}</span>
+              <div style="min-width:0">
+                <a class="item-title" href={`/airports/${a.slug}/`}>{a.name}</a> <span class="small muted">名单第 {a.order} 位{e && ` · 周期月付 ¥${e} 起`}</span>
+                <p>{n.basis.replace(/^站长推荐名单第 \d+ 位。/, '')}</p>
+                <p><strong>适合：</strong>{n.fit}</p>
+                <p><strong>主要限制：</strong>{n.cautions[0]}</p>
+                <p><span class={`tag ${s.broadband ? 'ok' : ''}`}>时段节点记录：{s.broadband ? '有' : '无'}</span> <span class={`tag ${s.owner ? 'ok' : ''}`}>站长单节点测试：{s.owner ? '有' : '无'}</span> <span class={`tag ${s.brand ? 'ok' : ''}`}>品牌方测试：{s.brand ? '有' : '无'}</span> <span class="tag warn">稳定性评分：待核实</span></p>
+                <p><a href={a.promoUrl} rel="sponsored nofollow noopener" target="_blank">官网（推广链接）</a></p>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { flatPlans } from '../../lib/airports.ts';
+const plans = flatPlans();
+const data = JSON.stringify(plans).replace(/</g, '\\u003c');
+---
+<Base title="机场套餐与网络需求匹配工具：按预算、流量和地区筛选" description="按付费方式、预算、流量、节点地区和协议从站长资料中匹配机场套餐，按花费从低到高列出。匹配只考虑书面资料条件，不代表稳定性或速度，含推广链接。" crumbs={[{ label: '工具箱', href: '/tools/' }, { label: '套餐匹配' }]}>
+  <PageHead kicker="工具五" h1="机场套餐与网络需求匹配工具" lead="先按硬条件缩小范围，再用月付或小套餐在自己的网络上验证。" />
+  <div class="wrap" data-pagefind-body>
+    <form id="form" class="panel">
+      <div class="form-grid">
+        <div><label for="billing">付费方式</label><select id="billing" name="billing"><option value="monthly">按月付</option><option value="annual">按年付（折合每月）</option><option value="once">一次性不限时流量包</option></select></div>
+        <div><label for="budget" id="budget-label">每月预算（元）</label><input id="budget" name="budget" type="number" min="1" value="30" required /></div>
+        <div><label for="gb" id="gb-label">每月流量至少（GB）</label><input id="gb" name="gb" type="number" min="1" value="100" required /></div>
+        <div><label for="region">需要的地区</label><select id="region" name="region"><option value="">不限</option>{['香港', '台湾', '日本', '新加坡', '美国', '韩国', '马来西亚', '欧洲', '英国'].map((r) => <option>{r}</option>)}</select></div>
+        <div><label for="protocol">协议要求</label><select id="protocol" name="protocol"><option value="">不限</option>{['VLESS', 'Shadowsocks', 'Trojan', 'Hysteria2'].map((r) => <option>{r}</option>)}</select></div>
+      </div>
+      <button class="btn" type="submit">匹配套餐</button>
+    </form>
+    <p id="count" aria-live="polite" style="margin-top:20px"></p>
+    <div class="table-scroll"><table><thead><tr><th>品牌</th><th>套餐</th><th>流量</th><th>实付</th><th>折合 / GB</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="small muted">价格以结算页为准，未计入优惠码。地区按资料中“节点地区”文字匹配。节点地区、协议与套餐的对应关系可能因档位而异（例如部分品牌不同档位线路不同），下单前请核对<a href="/compare/">品牌档案</a>。品牌链接指向本站研究档案，官网入口为推广链接。</p>
+    <script type="application/json" id="plans" is:inline set:html={data} />
+  </div>
+</Base>
+<script>
+  import { match, type FlatPlan, type Need } from '../../lib/matcher.ts';
+  const plans: FlatPlan[] = JSON.parse(document.getElementById('plans')!.textContent!);
+  const form = document.getElementById('form') as HTMLFormElement;
+  const billing = document.getElementById('billing') as HTMLSelectElement;
+  billing.addEventListener('change', () => {
+    const once = billing.value === 'once';
+    document.getElementById('budget-label')!.textContent = once ? '一次性总预算（元）' : '每月预算（元）';
+    document.getElementById('gb-label')!.textContent = once ? '总流量至少（GB）' : '每月流量至少（GB）';
+    (document.getElementById('budget') as HTMLInputElement).value = once ? '200' : '30';
+  });
+  const run = () => {
+    const d = new FormData(form);
+    const need: Need = { billing: d.get('billing') as Need['billing'], budget: Number(d.get('budget')), gb: Number(d.get('gb')), region: String(d.get('region')), protocol: String(d.get('protocol')) };
+    const list = match(plans, need);
+    document.getElementById('count')!.textContent = list.length ? `符合条件的套餐 ${list.length} 个` : '没有符合条件的套餐。可以提高预算、降低流量要求或放宽地区。';
+    document.getElementById('rows')!.replaceChildren(...list.slice(0, 60).map((p) => {
+      const tr = document.createElement('tr');
+      const a = document.createElement('a'); a.href = `/airports/${p.slug}/`; a.textContent = p.brand;
+      const first = document.createElement('td'); first.append(a); tr.append(first);
+      for (const v of [p.name, `${p.gb} GB`, need.billing === 'monthly' ? `¥${p.pay}/月` : need.billing === 'annual' ? `¥${p.pay}/年（折合 ¥${p.cost}/月）` : `¥${p.pay} 一次性`, `¥${p.unit}`]) {
+        const td = document.createElement('td'); td.textContent = v; tr.append(td);
+      }
+      return tr;
+    }));
+  };
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  run();
+</script>

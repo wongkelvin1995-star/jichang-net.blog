@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Chart from '../../components/Chart.astro';
+import { airports, CHARTS } from '../../lib/airports.ts';
+const order = ['twilight', 'invisible', 'flycat', 'laddercloud', 'flyv', 'lingdongyun', 'wavenet'];
+const slots = order.map((s) => airports.find((a) => a.slug === s)!).map((a) => ({ a, b: a.tests.blocks.find((b) => b.kind === '宽带节点实测图')! }));
+const miaoko = airports.flatMap((a) => a.tests.blocks.filter((b) => b.kind === '品牌方提供测速').map((b) => ({ a, b })));
+const owner = airports.flatMap((a) => a.tests.blocks.filter((b) => b.kind === '站长实测').map((b) => ({ a, b })));
+const slotTime: Record<string, string> = { twilight: '01:00–02:00', invisible: '07:00–08:00', flycat: '11:00–12:00', laddercloud: '14:00–15:00', flyv: '17:00–18:00', lingdongyun: '20:00–21:00', wavenet: '22:00–23:00' };
+---
+<Base title="机场网络测试研究：分时段节点记录与测试方法" description="机场网络测试研究：公开站长与品牌方提供的分时段节点延迟记录、单节点测速和测试图，说明测试时间、方法与局限。不同方法的数据分开呈现，不做混合排名。"
+  crumbs={[{ label: '测试研究' }]}>
+  <PageHead kicker="测试研究" h1="机场网络测试记录与证据说明" lead="这里的每个数字都只代表一次特定时间、特定环境的读数。分组呈现是为了避免把不同方法的结果当成同一把尺子。" />
+  <div class="wrap" data-pagefind-body>
+    <h2 id="methods">先分清三种“快”</h2>
+    <div class="table-scroll"><table><thead><tr><th>类型</th><th>测的是什么</th><th>不能说明什么</th></tr></thead><tbody>
+      <tr><td>ICMP 延迟（ping）</td><td>本机到目标主机的往返时间，未必经过代理</td><td>网页能否打开、下载速度</td></tr>
+      <tr><td>客户端节点延迟</td><td>客户端按自己的方式向节点或测试网址发请求的耗时，实现各异</td><td>带宽、丢包、长期可用性</td></tr>
+      <tr><td>应用访问测试</td><td>某网站或服务在当时能否连通</td><td>付费功能是否可用、以后是否可用</td></tr>
+      <tr><td>下载 / 上传测速</td><td>当时到某测速服务器的吞吐</td><td>其他目标、其他时段的速度</td></tr>
+    </tbody></table></div>
+
+    <h2 id="timeslots">分时段节点延迟记录（客户端延迟）</h2>
+    <div class="notice"><p>七个时段分别属于<strong>七个不同品牌</strong>，日期不完全相同，因此<strong>不能横向排名</strong>，也看不出任一品牌在其他时段的表现。资料来自站长提供，测试地区仅标注“中国”，运营商、设备与客户端版本未记录。</p></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>北京时间</th><th>品牌</th><th>日期</th><th>节点 / 响应</th><th>延迟均值</th><th>最低–最高</th></tr></thead>
+      <tbody>{slots.map(({ a, b }) => <tr><td class="num">{slotTime[a.slug]}</td><td><a href={`/airports/${a.slug}/`}>{a.name}</a></td><td>{b.summary ? (a.slug === 'lingdongyun' ? '2026-11-29' : '2026-11-30 至 12-02 之间') : '—'}</td>{b.summary ? <><td class="num">{b.summary.total} / {b.summary.responded}</td><td class="num">{b.summary.avgMs} ms</td><td class="num">{b.summary.minMs}–{b.summary.maxMs} ms</td></> : <td colspan="3"><span class="tag warn">待补充原图</span></td>}</tr>)}</tbody>
+    </table></div>
+    <p class="small muted">均值只统计有读数的节点，不含超时。“节点 / 响应”是单次响应情况，不是在线率。梯子云只统计图中可识别的 49 个节点。图内的“适合人群”“使用建议”文字是制图时附加的意见，不是测试结果。</p>
+    <div class="chart-grid">{['twilight', 'invisible', 'flycat', 'laddercloud', 'flyv', 'lingdongyun'].map((s) => <Chart {...CHARTS[s]![0]!} />)}</div>
+
+    <h2 id="owner">站长单节点测试与记录</h2>
+    <ul class="list">{owner.map(({ a, b }) => <li><a class="item-title" href={`/airports/${a.slug}/`}>{a.name}</a> <span class="small muted">{b.when}</span><p>{b.lines.slice(0, 4).map((l) => l.trim()).join('；')}</p></li>)}</ul>
+    <div class="chart-grid">{CHARTS.lingdongyun!.slice(1).map((c) => <Chart {...c} />)}</div>
+    <p class="small muted">四节点测速图只标注时刻、未标注日期与运营商，也未写入品牌资料正文，仅作存档展示，其场景星级不被本站采用。</p>
+
+    <h2 id="brand">品牌方提供测速（MiaoKo，32 线程）</h2>
+    <p>测试线路为珠海联通 9 Gbps，读数反映节点带宽上限，远高于一般家庭宽带；日期从 2026-04 到 2026-09 不等，仍不宜据此排名。</p>
+    <ul class="list">{miaoko.map(({ a, b }) => <li><a class="item-title" href={`/airports/${a.slug}/`}>{a.name}</a> <span class="small muted">{b.when} · {b.regions.length} 个地区分组</span><p>{(b.regions as any[]).map((r) => `${r.region} ${r.speedMbps} Mbps / TLS ${r.tlsMs} ms`).join('；')}</p></li>)}</ul>
+
+    <h2 id="record">本站接收测试资料时要求的字段</h2>
+    <p>测试日期与时区、运营商、设备、系统、客户端版本、节点地区、测试目标、延迟、丢包、抖动、下载与上传速度、中断情况、原始图片与来源。现有资料大多缺少运营商、客户端版本、丢包与中断记录。你可以用<a href="/tools/stability-log/">测试记录工具</a>按这些字段自己积累。</p>
+  </div>
+</Base>

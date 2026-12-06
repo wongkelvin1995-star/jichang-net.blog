@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import NetworkPath from '../components/NetworkPath.astro';
+import { SITE } from '../data/site.ts';
+
+export async function getStaticPaths() {
+  const topics = await getCollection('topics');
+  return topics.map((t) => ({ params: { topic: t.data.path.slice(1, -1) }, props: { t, topics } }));
+}
+const { t, topics } = Astro.props;
+const d = t.data;
+const { Content } = await render(t);
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const parent = topics.find((p) => p.data.path !== d.path && d.path.startsWith(p.data.path));
+const crumbs = [...(parent ? [{ label: parent.data.title, href: parent.data.path }] : []), { label: d.title, href: d.path }];
+const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const catByPath: Record<string, string[]> = {
+  '/connection/': ['airport-or-network', 'airport-suddenly-unusable', 'official-site-unreachable'],
+  '/connection/cannot-connect/': ['airport-or-network', 'phone-works-pc-fails', 'system-time-software-conflicts'],
+  '/connection/connected-no-internet/': ['connected-but-no-internet', 'dns-resolution-problems', 'some-sites-or-apps-fail'],
+  '/connection/timeout/': ['all-nodes-timeout', 'control-tests', 'airport-suddenly-unusable'],
+  '/stability/': ['single-speedtest-limits', 'long-term-line-performance', 'packet-loss-vs-jitter'],
+  '/stability/disconnection/': ['frequent-disconnection', 'router-local-network', 'packet-loss-vs-jitter'],
+  '/stability/peak-hours/': ['slow-at-night', 'congestion-and-peak-hours', 'low-latency-slow-speed'],
+  '/local-network/': ['router-local-network', 'different-wifi-different-results', 'control-tests'],
+  '/devices/': ['phone-works-pc-fails', 'windows-network-or-client', 'system-time-software-conflicts'],
+  '/clients/': ['windows-network-or-client', 'connected-but-no-internet', 'system-time-software-conflicts'],
+  '/isp/': ['isp-differences', 'mobile-telecom-unicom', 'routing-path-changes', 'relay-vs-private-line'],
+  '/dns/': ['dns-resolution-problems', 'some-sites-or-apps-fail'],
+  '/account/': ['airport-suddenly-unusable', 'before-buying-new-airport'],
+  '/service-status/': ['official-site-unreachable', 'control-tests', 'all-nodes-timeout'],
+};
+const read = (catByPath[d.path] ?? []).map((id) => articles.find((a) => a.id === id)).filter((a) => !!a);
+const symptom = d.symptom && d.symptom !== 'none' ? d.symptom : undefined;
+---
+<Base title={d.seoTitle} description={d.description} crumbs={crumbs} lastmod={iso(d.dateModified)} ogType="article"
+  schema={[{ '@type': 'TechArticle', headline: d.h1, description: d.description, inLanguage: 'zh-CN', datePublished: iso(d.datePublished), dateModified: iso(d.dateModified), author: { '@type': 'Organization', name: SITE.name }, mainEntityOfPage: new URL(d.path, SITE.url).href }]}>
+  <PageHead kicker={d.section === 'connection' ? '连接问题' : d.section === 'stability' ? '网络稳定性' : '网络研究'} h1={d.h1} lead={d.lead} meta={[`最后核对 ${iso(d.lastVerifiedAt)}`]} />
+  <div class="wrap cols" data-pagefind-body>
+    <div>
+      {d.path === '/connection/' && <NetworkPath />}
+      <article class="prose"><Content /></article>
+      {symptom && (
+        <section data-pagefind-ignore>
+          <h2>按你的情况做一次排查</h2>
+          <p><a class="btn" href={`/diagnostics/?s=${symptom}`}>打开交互式诊断</a></p>
+        </section>
+      )}
+      <section data-pagefind-ignore>
+        <h2>资料来源</h2>
+        <ul class="small">{d.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener">{s.label}</a> : s.label}</li>)}</ul>
+      </section>
+    </div>
+    <aside class="aside" data-pagefind-ignore>
+      <section><h2>相关页面</h2><ul>{d.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul></section>
+      {read.length > 0 && <section><h2>延伸阅读</h2><ul>{read.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul></section>}
+      <section><h2>整理证据</h2><ul><li><a href="/tools/checklist/">对照检查表</a></li><li><a href="/tools/report/">客服故障报告生成器</a></li></ul></section>
+    </aside>
+  </div>
+</Base>

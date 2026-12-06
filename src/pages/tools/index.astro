@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { TOOLS } from '../../data/site.ts';
+---
+<Base title="网络辅助工具箱：诊断、延迟分析、记录对比与故障报告" description="六个在浏览器本地运行的机场网络辅助工具：交互式诊断、对照检查表、延迟与丢包分析、稳定性记录比较、套餐匹配和客服故障报告生成器。不上传数据，不探测设备。" crumbs={[{ label: '工具箱' }]}>
+  <PageHead kicker="工具箱" h1="机场网络辅助工具" lead="工具只处理你输入的内容，计算在本地浏览器完成。网页无法执行真正的 ping，也读不到你的路由器和客户端状态。" />
+  <div class="wrap" data-pagefind-body><h2>可用工具</h2><div class="grid">{TOOLS.map((t) => <div class="entry"><h3><a href={t.href}>{t.name}</a></h3><p>{t.desc}</p></div>)}</div></div>
+</Base>

@@ -1,0 +1,10 @@
+---
+interface Props { kicker?: string; h1: string; lead?: string; meta?: string[] }
+const { kicker, h1, lead, meta = [] } = Astro.props;
+---
+<div class="wrap page-head">
+  {kicker && <p class="kicker">{kicker}</p>}
+  <h1>{h1}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  {meta.length > 0 && <p class="meta">{meta.map((m) => <span>{m}</span>)}</p>}
+</div>

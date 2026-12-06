@@ -1,0 +1,102 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import { SITE, NAV } from '../data/site.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: { label: string; href?: string }[];
+  noindex?: boolean;
+  lastmod?: string;
+  ogType?: 'website' | 'article';
+  schema?: object[];
+}
+const { title, description, crumbs = [], noindex = false, lastmod = SITE.updated, ogType = 'website', schema = [] } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE.url).href;
+const fullTitle = title.includes(SITE.name) ? title : `${title}｜${SITE.name}`;
+const trail = crumbs.length ? [{ label: '首页', href: '/' }, ...crumbs] : [];
+const ld = [
+  ...schema,
+  ...(trail.length ? [{
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href ?? path, SITE.url).href })),
+  }] : []),
+];
+const graph = JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c');
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+  <meta name="lastmod" content={lastmod} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${SITE.url}/og.png`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={`${SITE.url}/og.png`} />
+  <meta name="theme-color" content="#173446" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {ld.length > 0 && <script type="application/ld+json" is:inline set:html={graph} />}
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="/"><b>{SITE.name}</b><span>{SITE.nameEn}</span></a>
+      <nav aria-label="主导航">
+        <ul class="nav">
+          {NAV.map((n) => <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+          <li><a href="/search/" aria-current={current('/search/') ? 'page' : undefined}>搜索</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {trail.length > 0 && (
+      <nav class="wrap crumbs" aria-label="面包屑">
+        <ol>{trail.map((c, i) => <li>{i < trail.length - 1 && c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}</ol>
+      </nav>
+    )}
+    <slot />
+  </main>
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <strong>{SITE.name} · {SITE.nameEn}</strong>
+        <p>先帮读者判断网络问题出在哪里，再讨论是否需要换机场。</p>
+      </div>
+      <div>
+        <strong>排查与研究</strong>
+        <ul>
+          <li><a href="/diagnostics/">网络诊断</a></li><li><a href="/lab/">测试研究</a></li>
+          <li><a href="/tools/">工具箱</a></li><li><a href="/faq/">常见问题</a></li><li><a href="/updates/">更新记录</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>透明度</strong>
+        <ul>
+          <li><a href="/about/#method">研究方法</a></li><li><a href="/about/#disclosure">商业推广披露</a></li>
+          <li><a href="/about/#privacy">案例隐私政策</a></li><li><a href="/about/#correction">资料纠错</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>推广声明</strong>
+        <p>本站机场官网入口均为推广链接，读者经由链接注册购买时站长可能获得佣金。推荐顺序不是稳定性排名。请遵守所在地法律法规。</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Diagnosis from '../components/Diagnosis.astro';
+import NetworkPath from '../components/NetworkPath.astro';
+import { SITE, TOOLS } from '../data/site.ts';
+import { SYMPTOMS, CAT } from '../lib/diagnosis.ts';
+import { airports, note, entryMonthly } from '../lib/airports.ts';
+import { cases } from '../data/cases.ts';
+import { FAQ } from '../data/faq.ts';
+import { UPDATES } from '../data/updates.ts';
+
+const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const pick = ['airport-or-network', 'slow-at-night', 'single-speedtest-limits', 'control-tests', 'what-is-stable-airport', 'before-buying-new-airport'].map((id) => articles.find((a) => a.id === id)!);
+const problems = [
+  { h: '机场连接不上', href: '/connection/cannot-connect/', p: '点了连接没有反应或直接报错。先分清基础网络、账户和客户端。', check: '退出客户端后，国内网站能打开吗？' },
+  { h: '显示已连接但无法联网', href: '/connection/connected-no-internet/', p: '客户端看起来正常，网页却打不开。重点是系统代理、模式与 DNS。', check: '换一个应用或浏览器结果一样吗？' },
+  { h: '节点超时', href: '/connection/timeout/', p: '部分超时和全部超时的排查方向不同。单个节点超时说明不了整体。', check: '换另一个地区的节点呢？' },
+  { h: '网络频繁断线', href: '/stability/disconnection/', p: '断线的时间点是最有价值的线索：休眠、切换网络还是随机发生。', check: '断线时其他设备是否同时掉线？' },
+  { h: '晚高峰卡顿', href: '/stability/peak-hours/', p: '晚间多段链路同时变忙，需要分时段记录和换网络对照。', check: '同一节点白天与晚间差多少？' },
+  { h: '设备之间表现不同', href: '/devices/', p: '手机能用电脑不行，通常先从那台出问题的设备查起。', check: '两台设备用的是同一网络和版本吗？' },
+];
+const research = [
+  ['本地网络', '/local-network/', 'Wi-Fi 信号、路由器状态、宽带与移动网络。'],
+  ['设备与客户端', '/devices/', 'Windows、macOS、Android、iOS 的时间、权限、代理与版本；另见客户端专题。'],
+  ['运营商与线路', '/isp/', '跨网路径、拥堵与路径变化。'],
+  ['DNS 与网络基础', '/dns/', '域名解析如何影响“能连上却打不开”。'],
+  ['账户与订阅', '/account/', '有效期、流量、设备限制与订阅状态。'],
+  ['机场服务端', '/service-status/', '什么证据才支持“服务端有问题”。'],
+];
+const featured = airports.slice(0, 5);
+const faq = FAQ.map((g) => g.items[0]!).slice(0, 5);
+---
+<Base title="机场网络｜机场连接不上、网络不稳定排查与稳定机场推荐"
+  description="机场连接不上、节点超时、网络频繁断线怎么办？机场网络从设备、客户端、宽带运营商及机场服务等方面帮助读者排查网络问题，并提供稳定机场研究与选择建议。"
+  schema={[{ '@type': 'WebSite', name: SITE.name, alternateName: SITE.nameEn, url: `${SITE.url}/`, inLanguage: 'zh-CN' }]}>
+  <div data-pagefind-body>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">机场网络 · 连接诊断与稳定性研究</p>
+        <h1><span class="phrase">机场网络连接问题：</span><span class="phrase">到底是机场的问题，</span><span class="phrase">还是网络的问题？</span></h1>
+        <p class="lead">同样一句“连不上”，原因可能在路由器、系统时间、客户端设置、宽带线路、账户状态，也可能在机场服务端。先做几项对照，再决定要不要换服务。</p>
+        <p class="btn-row"><a class="btn" href="#diagnose">开始诊断</a><a class="btn ghost" href="/tools/checklist/">打开对照检查表</a></p>
+      </div>
+      <aside>
+        <p><strong>读者最常遇到的情况</strong></p>
+        <p>昨天还正常，今天全部超时；手机能用电脑不行；显示已连接却打不开网页；白天流畅、晚上转圈。</p>
+        <p>这些现象本身都<strong>不能直接指向某一方</strong>。能指向问题的，是“换了什么条件之后结果变了”。</p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="section-head"><h2>一次访问要经过哪些环节</h2><a href="/connection/">连接过程详解</a></div>
+    <NetworkPath />
+
+    <div class="section-head"><h2>你现在遇到的是哪一种？</h2></div>
+    <ul class="symptoms">{SYMPTOMS.map(([id, label]) => <li><a href={`/diagnostics/?s=${id}`}>{label}</a></li>)}</ul>
+  </div>
+
+  <div class="wrap" id="diagnose" data-pagefind-ignore>
+    <div class="section-head"><h2>机场网络自助诊断</h2><a href="/diagnostics/">诊断说明与原则</a></div>
+    <Diagnosis />
+  </div>
+
+  <div class="wrap">
+    <div class="section-head"><h2>常见连接问题专题</h2><a href="/stability/">机场网络不稳定总览</a></div>
+    <div class="grid">{problems.map((x) => <div class="entry"><h3><a href={x.href}>{x.h}</a></h3><p>{x.p}</p><p class="small"><strong>先问自己：</strong>{x.check}</p></div>)}</div>
+
+    <div class="section-head"><h2>按故障来源研究</h2><a href="/articles/">全部研究文章</a></div>
+    <ul class="list">{research.map(([h, href, p]) => <li><a class="item-title" href={href}>{h}</a><p>{p}</p></li>)}</ul>
+    <p class="small"><a href="/clients/">客户端与系统代理问题</a></p>
+
+    <div class="section-head"><h2>故障案例：看排查过程</h2><a href="/cases/">案例档案</a></div>
+    <p class="muted">当前尚无可发布的真实案例，以下为明确标注的假设场景。</p>
+    <ul class="list">{cases.slice(0, 3).map((c) => <li><span class="tag warn">假设场景</span> <a class="item-title" href={`/cases/${c.id.toLowerCase()}/`}>{c.title.replace('假设场景：', '')}</a><p>{CAT[c.category].name} · {c.lesson}</p></li>)}</ul>
+
+    <div class="section-head"><h2>测试方法与稳定性研究</h2><a href="/lab/">测试记录与证据</a></div>
+    <div class="grid">
+      <div class="entry"><h3>延迟不是速度</h3><p>客户端节点延迟、ping、网页访问和下载测速是四种不同测量，本站分开呈现。</p><p><a href="/lab/#methods">测试方法区别</a></p></div>
+      <div class="entry"><h3>单次不是长期</h3><p>现有资料多为单次记录，没有连续采样，因此本站不显示在线率或稳定性百分比。</p><p><a href="/about/#standard">稳定性评价标准</a></p></div>
+      <div class="entry"><h3>自己积累证据</h3><p>在你的网络上记录几天，比任何排行榜更能回答“它对我稳不稳”。</p><p><a href="/tools/stability-log/">测试记录比较工具</a></p></div>
+    </div>
+
+    <div class="section-head"><h2>稳定机场推荐：从可核对的资料开始</h2><a href="/stable-airports/">全部 {airports.length} 家与证据状态</a></div>
+    <div class="notice"><p>按站长推荐顺序列出，<strong>不是稳定性排名</strong>；官网入口为推广链接。所有品牌的稳定性评分目前均为待核实。</p></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>品牌</th><th>周期月付起</th><th>可核对的依据</th><th>先注意</th></tr></thead>
+      <tbody>{featured.map((a) => <tr><th scope="row" style="white-space:nowrap"><a href={`/airports/${a.slug}/`}>{a.name}</a></th><td class="num" style="white-space:nowrap">¥{entryMonthly(a)}</td><td style="min-width:15em">{note(a.slug).basis.replace(/^.*?可核对的依据：/, '')}</td><td style="min-width:15em">{note(a.slug).cautions[0]}</td></tr>)}</tbody>
+    </table></div>
+    <p class="btn-row"><a href="/compare/">套餐与线路比较</a><a href="/tools/plan-matcher/">按需求匹配套餐</a><a href="/stable-airports/2026/">2026 年度稳定机场研究</a></p>
+
+    <div class="section-head"><h2>原创网络研究</h2><a href="/articles/">共 {articles.length} 篇</a></div>
+    <ul class="list">{pick.map((a) => <li><a class="item-title" href={`/articles/${a.id}/`}>{a.data.title}</a><p>{a.data.description}</p></li>)}</ul>
+
+    <div class="section-head"><h2>网络辅助工具</h2><a href="/tools/">工具箱</a></div>
+    <div class="grid">{TOOLS.map((t) => <div class="entry"><h3><a href={t.href}>{t.name}</a></h3><p>{t.desc}</p></div>)}</div>
+
+    <div class="section-head"><h2>读者常问</h2><a href="/faq/">全部常见问题</a></div>
+    <div class="read">{faq.map((x) => <details><summary>{x.q}</summary><p>{x.a}</p></details>)}</div>
+
+    <div class="section-head"><h2>资料更新与本站原则</h2><a href="/updates/">更新记录</a></div>
+    <div class="grid">
+      <div class="entry"><h3>{UPDATES[0]!.date} {UPDATES[0]!.title}</h3><p>{UPDATES[0]!.items[0]}</p></div>
+      <div class="entry"><h3>推荐与推广</h3><p>推荐范围以站长资料为准，含商业推广关系，限制与缺失证据一并写出。</p><p><a href="/about/#disclosure">商业推广披露</a></p></div>
+      <div class="entry"><h3>关于与纠错</h3><p>研究方法、隐私政策和纠错方式公开可查。</p><p><a href="/about/">关于本站</a> · <a href="/about/#correction">联系纠错</a></p></div>
+    </div>
+  </div>
+  </div>
+</Base>

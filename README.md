@@ -2,7 +2,7 @@
 
 读者优先的机场网络连接诊断与稳定性研究站。Astro 静态站点 + TypeScript + Content Collections（Zod）+ Pagefind。
 
-## 常用命令（Node ≥ 22.18）
+## 常用命令（需要 Node ≥ 22.23.4）
 
 ```powershell
 npm install

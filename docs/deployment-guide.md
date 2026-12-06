@@ -5,9 +5,9 @@
 |---|---|
 | 构建命令 | `npm run build` |
 | 输出目录 | `dist` |
-| 环境变量 | `NODE_VERSION=22.18.0` |
+| 环境变量 | `NODE_VERSION` = `22.23.4` |
 
-项目目前不是 git 仓库。可初始化仓库后连接 Pages，或本地构建后直接上传：
+Astro 7.4 要求 Node ≥ 22.23.4。`NODE_VERSION` 会覆盖仓库里的 `.node-version`，两者应保持一致。仓库已推送到 GitHub，可直接连接 Pages；也可本地构建后上传：
 
 ```powershell
 npm run verify

@@ -82,12 +82,58 @@ for (const p of list) {
   for (const w of ['永久稳定', '永不断线', '全网最稳', '百分百稳定']) if (body.includes(w)) warns.push(`${p.path}: 出现“${w}”`);
 }
 
+// ---------- 资料核实一致性 ----------
+const ver = JSON.parse(readFileSync(join(ROOT, 'src/data/verification.json'), 'utf8'));
+const linkChecks = JSON.parse(readFileSync(join(ROOT, 'src/data/link-checks.json'), 'utf8'));
+const DISCLAIMER = '核实状态代表对应资料在记录时获得确认，不代表对未来价格、网络稳定性或服务质量作出永久保证。';
+const expectState = (v, kind) => ({
+  overall: v.verificationStatus === 'verified' ? 'ok' : v.verificationStatus,
+  website: v.officialWebsiteVerified ? 'ok' : (v.items.officialWebsite.state === 'update' || v.items.entryLink.state === 'update') ? 'update' : 'pending',
+  pricing: v.pricingVerified ? 'ok' : (v.items.pricing.state === 'update' || v.items.traffic.state === 'update') ? 'update' : 'pending',
+  operation: { normal: 'ok', 'needs-update': 'update', unverified: 'pending' }[v.operationalStatus],
+  speed: { owner: 'ok', brand: 'info', none: 'pending' }[v.speedTestVerified],
+})[kind];
+const seenChips = new Map();
+for (const p of list) {
+  for (const m of p.html.matchAll(/data-vb="([^"=]+)=([a-z]+)"/g)) {
+    const [slug, kind] = m[1].split(':');
+    const prior = seenChips.get(m[1]);
+    if (prior && prior.state !== m[2]) err(p.path, `核实状态不一致 ${m[1]}：${prior.state}（${prior.path}）与 ${m[2]}`);
+    seenChips.set(m[1], { state: m[2], path: p.path });
+    const v = ver.brands[slug];
+    if (!v) { if (!slug.startsWith('legend')) err(p.path, `未知品牌标签 ${m[1]}`); continue; }
+    if (['overall', 'website', 'pricing', 'operation', 'speed'].includes(kind) && expectState(v, kind) !== m[2]) err(p.path, `标签 ${m[1]}=${m[2]} 与核实数据（${expectState(v, kind)}）不符`);
+  }
+  if (/\/airports\/[a-z0-9]+\/$|^\/(stable-airports|compare|lab|about)\/$|^\/$/.test(p.path) && !p.html.includes(DISCLAIMER)) err(p.path, '缺少资料核实免责声明');
+}
+for (const a of data.airports) {
+  const v = ver.brands[a.slug];
+  const l = linkChecks.results[a.slug];
+  if (!v || !l) { errors.push(`缺少核实或访问记录：${a.name}`); continue; }
+  if (l.url !== a.promoUrl) errors.push(`${a.name} 访问记录对应的链接与资料不一致`);
+  if (v.officialWebsiteVerified && !(l.ok && l.finalHost === new URL(a.promoUrl).host)) errors.push(`${a.name} 官网已核实但访问记录不支持`);
+  for (const key of ['overall', 'website', 'pricing', 'operation', 'speed']) if (!seenChips.has(`${a.slug}:${key}`)) errors.push(`${a.name} 缺少 ${key} 核实标签`);
+  const src = readFileSync(join(ROOT, 'sources/airport-md', a.sourceFile), 'utf8');
+  const page = list.find((x) => x.path === `/airports/${a.slug}/`);
+  const text = page.html.replace(/<[^>]+>/g, ' ');
+  for (const plan of a.plans) for (const price of Object.values(plan.prices)) {
+    const s = String(price);
+    if (!src.includes(s)) errors.push(`${a.name} ${plan.name} 价格 ${s} 不在原始 MD 中`);
+    if (!text.includes(`¥${s}`)) errors.push(`${a.name} ${plan.name} 价格 ${s} 未显示在品牌页`);
+  }
+  if (!(page.html.includes('id="verification"') && page.html.includes(`核实日期：${v.verifiedAt}`))) errors.push(`${a.name} 品牌页缺少资料核实表或核实日期`);
+}
+const css = readFileSync(files().find((f) => f.endsWith('.css') && /_astro/.test(f.replace(/\\/g, '/'))) ?? '', 'utf8');
+if (!css.includes('"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif') && !css.includes('"Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif')) errors.push('字体栈与规范不一致');
+const vcount = { verified: 0, update: 0, pending: 0 };
+for (const v of Object.values(ver.brands)) vcount[v.verificationStatus]++;
+
 const hanCount = (dir) => files(join(ROOT, dir)).map((f) => (readFileSync(f, 'utf8').replace(/^---[\s\S]*?\n---/, '').match(/\p{Script=Han}/gu) ?? []).length);
 const art = hanCount('src/content/articles'), top = hanCount('src/content/topics');
 const stats = {
   pages: list.length, indexable: indexable.length, sitemap: locs.length, internalLinks: links, externalLinks: external.size,
   articles: art.length, articleHan: [Math.min(...art), Math.max(...art)], topics: top.length, topicHan: [Math.min(...top), Math.max(...top)],
-  airports: data.airports.length, errors: errors.length, warnings: warns.length,
+  airports: data.airports.length, verification: vcount, chips: seenChips.size, errors: errors.length, warnings: warns.length,
 };
 writeFileSync(join(ROOT, 'docs/audit-result.json'), JSON.stringify({ stats, errors, warns, external: [...external].sort() }, null, 2));
 console.log(JSON.stringify(stats));

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { UPDATES, SOURCE_HISTORY } from '../../data/updates.ts';
 ---
-<Base title="年度资料更新记录与历史档案" description="机场网络的资料更新记录：站点内容变更、机场资料版本和测试记录日期。只有完成真实资料更新后才修改对应内容的日期与年份，历史档案予以保留。" crumbs={[{ label: '更新记录' }]}>
+<Base title="年度资料更新记录与历史档案" description="机场网络的资料更新记录：站点内容变更、机场资料版本和测试记录日期。只有完成真实资料更新后才修改对应内容的日期与年份，历史档案予以保留。" crumbs={[{ label: '更新记录' }]} lastmod="2026-12-07">
   <PageHead kicker="更新记录" h1="年度资料更新记录" lead="日期代表实际改动与核对时间。没有新资料时，年份不会自动变化。" />
   <div class="wrap"><div class="prose" data-pagefind-body>
     {UPDATES.map((u) => <><h2>{u.date} · {u.title}</h2><ul>{u.items.map((i) => <li>{i}</li>)}</ul></>)}

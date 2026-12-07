@@ -1,0 +1,14 @@
+---
+import type { Chip } from '../lib/verification.ts';
+interface Props { chip: Chip; title?: string }
+const { chip, title } = Astro.props;
+const paths: Record<string, string> = {
+  check: '<circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  shield: '<path d="M8 1.2l5.6 2v4.2c0 3.4-2.3 5.7-5.6 7.4C4.7 13.1 2.4 10.8 2.4 7.4V3.2z" fill="currentColor"/><path d="M5.3 8l1.9 1.9 3.5-3.7" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  dot: '<circle cx="8" cy="8" r="4.2" fill="currentColor"/>',
+  gauge: '<path d="M2.2 11.5a6.2 6.2 0 1112 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 11.2l2.6-3.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="11.2" r="1.1" fill="currentColor"/>',
+  warn: '<circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8v3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="11.1" r=".95" fill="currentColor"/>',
+  minus: '<circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.2 8h5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+};
+---
+<span class={`vb ${chip.state}`} data-vb={`${chip.key}=${chip.state}`} title={title}><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false" set:html={paths[chip.icon]} /><span>{chip.text}</span></span>

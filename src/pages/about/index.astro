@@ -2,8 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { SITE } from '../../data/site.ts';
+import VerifyBadge from '../../components/VerifyBadge.astro';
+import { DISCLAIMER, ITEM_LABEL, LATEST_VERIFIED_AT, OPERATION_WINDOW_DAYS, type Chip } from '../../lib/verification.ts';
+const legend: Chip[] = [
+  { key: 'legend:ok', state: 'ok', icon: 'check', text: '已核实' },
+  { key: 'legend:site', state: 'ok', icon: 'shield', text: '官网已核实' },
+  { key: 'legend:run', state: 'ok', icon: 'dot', text: '正常运营' },
+  { key: 'legend:speed', state: 'ok', icon: 'gauge', text: '站长实测 · 已记录' },
+  { key: 'legend:update', state: 'update', icon: 'warn', text: '待更新' },
+  { key: 'legend:pending', state: 'pending', icon: 'minus', text: '待核实' },
+];
 ---
-<Base title="关于机场网络：研究方法、推广披露与纠错政策" description="了解机场网络（Airport Network Journal）：网站定位、故障研究方法、稳定性评价标准、测试资料来源、推荐依据、商业推广披露、用户案例隐私政策、纠错与年度更新政策。" crumbs={[{ label: '关于本站' }]}>
+<Base title="关于机场网络：研究方法、推广披露与纠错政策" description="了解机场网络（Airport Network Journal）：网站定位、故障研究方法、稳定性评价标准、测试资料来源、推荐依据、商业推广披露、用户案例隐私政策、纠错与年度更新政策。" crumbs={[{ label: '关于本站' }]} lastmod={LATEST_VERIFIED_AT}>
   <PageHead kicker="关于本站" h1="关于机场网络" lead="一个以读者问题为起点的机场网络连接研究博客：先帮你判断问题在哪，再帮你选择服务。" />
   <div class="wrap cols" data-pagefind-body>
     <div class="prose">
@@ -16,6 +26,27 @@ import { SITE } from '../../data/site.ts';
       <p>评分门槛（本站设定）：同一方法与环境下连续不少于 14 天、覆盖白天与晚间、至少两种运营商网络，并保存原始记录。未达到门槛的品牌与维度一律标注“待核实”，不填默认分。当前没有任何品牌达到门槛。</p>
       <h2 id="sources">测试资料来源</h2>
       <p>机场资料与测试图由站长提供，部分测速由品牌方提供。本站网页不做实时探测。资料局限见<a href="/lab/">测试研究</a>。部分实测图带有 jichangjiedian.blog 署名，为站长整理的图表。</p>
+      <h2 id="verification">资料核实说明</h2>
+      <p>{DISCLAIMER}</p>
+      <p>本站核实标识由本站依据资料自行判定，<strong>不是第三方权威机构的认证</strong>，也不是对服务质量的担保。</p>
+      <p class="chips">{legend.map((c) => <VerifyBadge chip={c} />)}</p>
+      <ul>
+        <li><strong>已核实（绿色）</strong>：该项资料有对应证据，且没有发现出入。证据类型写在每个品牌页“资料核实”表的“依据”列。</li>
+        <li><strong>待更新（橙色）</strong>：发现资料与测试记录或价格折算不一致，或最近一次记录已超过 {OPERATION_WINDOW_DAYS} 天，需要站长确认或补充新记录。</li>
+        <li><strong>待核实（灰色）</strong>：目前没有足够证据，不下结论。</li>
+      </ul>
+      <p>每个品牌核实以下 {ITEM_LABEL.length} 项：{ITEM_LABEL.map((x) => x[1]).join('、')}。</p>
+      <h3>各项怎么判定</h3>
+      <ul>
+        <li>官网与入口链接：入口由站长提供并确认；本站实际访问一次，HTTP 状态正常且没有被跳转到其他域名才标“官网已核实”。</li>
+        <li>价格与流量：与站长资料逐项一致，并检查周期折扣是否符合资料标注或与同品牌其他档位一致。尚未逐项在官网结算页比对，结算页永远是最终依据。</li>
+        <li>运营状态：最近 {OPERATION_WINDOW_DAYS} 天内有带日期的使用或测试记录才标“正常运营”，没有记录则标待核实。</li>
+        <li>节点线路：只核对“地区与节点数量”是否与测试记录一致；IEPL、IPLC 等线路类型是品牌说明，本站无法独立核验。</li>
+        <li>协议：测试记录写明所用协议且在品牌资料范围内，才标已核实。</li>
+        <li>测速：站长提供的测速图片与记录显示“站长实测 · 已记录”；品牌方提供的测速单独标注“品牌方测速”，不当作站长实测。单次记录不代表长期稳定性。</li>
+        <li>客户端、第三方订阅、优惠码、支付方式、客服渠道：目前只有站长资料，没有独立验证，因此保持待核实或待更新。</li>
+      </ul>
+      <p>核实日期是实际核实时记录的固定日期，页面刷新或重新构建不会改变它；品牌资料文件一旦变动，需要重新核实。最近一次核实日期：{LATEST_VERIFIED_AT}。</p>
       <h2 id="recommend">机场推荐依据</h2>
       <p>收录范围与顺序以站长提供的推荐名单为准，本站不自行增加品牌。每家页面列出可核对的资料、适用人群、限制和缺失证据。推荐顺序不是稳定性排名。</p>
       <h2 id="disclosure">商业推广披露</h2>
@@ -30,6 +61,6 @@ import { SITE } from '../../data/site.ts';
       <h2 id="legal">使用提示</h2>
       <p>请遵守所在地法律法规以及所在网络的使用政策。本站内容用于网络故障理解与服务选择参考。</p>
     </div>
-    <aside class="aside" data-pagefind-ignore><section><h2>本页目录</h2><ul>{[['about', '本站做什么'], ['method', '研究方法'], ['standard', '评价标准'], ['sources', '资料来源'], ['recommend', '推荐依据'], ['disclosure', '推广披露'], ['privacy', '隐私政策'], ['correction', '纠错渠道'], ['annual', '年度更新']].map(([i, t]) => <li><a href={`#${i}`}>{t}</a></li>)}</ul></section></aside>
+    <aside class="aside" data-pagefind-ignore><section><h2>本页目录</h2><ul>{[['about', '本站做什么'], ['method', '研究方法'], ['standard', '评价标准'], ['sources', '资料来源'], ['verification', '资料核实说明'], ['recommend', '推荐依据'], ['disclosure', '推广披露'], ['privacy', '隐私政策'], ['correction', '纠错渠道'], ['annual', '年度更新']].map(([i, t]) => <li><a href={`#${i}`}>{t}</a></li>)}</ul></section></aside>
   </div>
 </Base>

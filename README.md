@@ -29,6 +29,24 @@ npm run verify
 | scripts/ | 解析、sitemap、关键词、审计、资料校验、IndexNow、OG 图 |
 | docs/ | 交付文档 |
 
+## 资料核实（品牌状态）
+
+核实数据在 `src/data/verification.json`，由 `node scripts/verify-airports.mjs` 按规则生成（依据：站长资料、`src/data/link-checks.json` 官网入口访问记录、测试记录）。所有页面的状态标签都读取这一份数据。
+
+```powershell
+node scripts/check-links.mjs
+```
+```powershell
+node scripts/verify-airports.mjs
+```
+```powershell
+node scripts/verification-report.mjs
+```
+
+- 核实日期是运行脚本时的实际日期；某品牌核实内容没有变化时保留原日期，构建不会改动。
+- 品牌 MD 文件变动后，`npm test` 会因指纹不一致而失败，提醒重新核实。
+- 规则与证据等级见 `docs/verification-report.md` 和网站“关于本站 → 资料核实说明”。
+
 ## 更新资料
 
 1. 用新版 MD 覆盖 `sources/airport-md/`（先自行备份旧版）。

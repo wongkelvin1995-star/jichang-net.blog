@@ -2,6 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { airports, flatPlans, GROUP_LABEL, PERIOD_LABEL, testStatus } from '../../lib/airports.ts';
+import VerifyBadge from '../../components/VerifyBadge.astro';
+import VerifyNote from '../../components/VerifyNote.astro';
+import { chip, LATEST_VERIFIED_AT } from '../../lib/verification.ts';
 const plans = flatPlans();
 const unit = (p: (typeof plans)[number]) => {
   if (!p.gb) return null;
@@ -10,13 +13,14 @@ const unit = (p: (typeof plans)[number]) => {
 };
 ---
 <Base title="机场套餐与线路比较：价格、流量、协议和证据状态" description={`${airports.length} 家机场共 ${plans.length} 个套餐的价格、流量、计费周期、协议与线路资料对照，可按品牌和套餐类型筛选。单位价格按资料标价计算，不代表稳定性。含推广链接。`}
-  crumbs={[{ label: '稳定机场', href: '/stable-airports/' }, { label: '套餐与线路比较' }]}>
+  crumbs={[{ label: '稳定机场', href: '/stable-airports/' }, { label: '套餐与线路比较' }]} lastmod={LATEST_VERIFIED_AT}>
   <PageHead kicker="比较" h1="机场套餐与线路比较" lead="价格来自站长资料（版本 2026-12-05），以结算页为准。未计入优惠码。" />
   <div class="wrap" data-pagefind-body>
+    <VerifyNote />
     <h2>线路、协议与测试资料</h2>
     <div class="table-scroll"><table>
-      <thead><tr><th>品牌</th><th>线路资料</th><th>协议</th><th>时段记录</th><th>其他测试</th></tr></thead>
-      <tbody>{airports.map((a) => { const s = testStatus(a); return <tr><th scope="row"><a href={`/airports/${a.slug}/`}>{a.name}</a></th><td style="min-width:16em">{a.lineType || '分地区或分档位，见档案'}</td><td>{a.protocols.join('、')}</td><td>{s.broadband ? '有' : '无'}</td><td>{[s.owner && '站长', s.brand && '品牌方'].filter(Boolean).join('、') || '无'}</td></tr>; })}</tbody>
+      <thead><tr><th>品牌</th><th>核实状态</th><th>线路资料</th><th>协议</th><th>时段记录</th><th>其他测试</th></tr></thead>
+      <tbody>{airports.map((a) => { const s = testStatus(a); return <tr><th scope="row"><a href={`/airports/${a.slug}/`}>{a.name}</a></th><td style="min-width:14em"><span class="chips"><VerifyBadge chip={chip(a.slug, 'website')} /><VerifyBadge chip={chip(a.slug, 'pricing')} /><VerifyBadge chip={chip(a.slug, 'operation')} /></span></td><td style="min-width:16em">{a.lineType || '分地区或分档位，见档案'}</td><td>{a.protocols.join('、')}</td><td>{s.broadband ? '有' : '无'}</td><td>{[s.owner && '站长', s.brand && '品牌方'].filter(Boolean).join('、') || '无'}</td></tr>; })}</tbody>
     </table></div>
 
     <h2 id="plans">全部套餐</h2>

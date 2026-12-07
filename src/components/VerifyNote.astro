@@ -1,0 +1,9 @@
+---
+import { DISCLAIMER, LATEST_VERIFIED_AT } from '../lib/verification.ts';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<aside class="verify-note" aria-label="资料核实说明">
+  <p><strong>资料核实说明：</strong>{DISCLAIMER}</p>
+  {!compact && <p>核实日期 {LATEST_VERIFIED_AT}。核实标识由本站依据上述资料自行判定，<strong>不是第三方机构的认证</strong>。本站官网入口含推广链接，可能获得返利，详见<a href="/about/#disclosure">商业推广披露</a>与<a href="/about/#verification">核实方法</a>。</p>}
+</aside>

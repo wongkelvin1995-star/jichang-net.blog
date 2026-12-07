@@ -6,6 +6,9 @@ import NetworkPath from '../components/NetworkPath.astro';
 import { SITE, TOOLS } from '../data/site.ts';
 import { SYMPTOMS, CAT } from '../lib/diagnosis.ts';
 import { airports, note, entryMonthly } from '../lib/airports.ts';
+import VerifyBadge from '../components/VerifyBadge.astro';
+import VerifyNote from '../components/VerifyNote.astro';
+import { chip, LATEST_VERIFIED_AT } from '../lib/verification.ts';
 import { cases } from '../data/cases.ts';
 import { FAQ } from '../data/faq.ts';
 import { UPDATES } from '../data/updates.ts';
@@ -33,6 +36,7 @@ const faq = FAQ.map((g) => g.items[0]!).slice(0, 5);
 ---
 <Base title="机场网络｜机场连接不上、网络不稳定排查与稳定机场推荐"
   description="机场连接不上、节点超时、网络频繁断线怎么办？机场网络从设备、客户端、宽带运营商及机场服务等方面帮助读者排查网络问题，并提供稳定机场研究与选择建议。"
+  lastmod={LATEST_VERIFIED_AT}
   schema={[{ '@type': 'WebSite', name: SITE.name, alternateName: SITE.nameEn, url: `${SITE.url}/`, inLanguage: 'zh-CN' }]}>
   <div data-pagefind-body>
   <section class="hero">
@@ -86,9 +90,10 @@ const faq = FAQ.map((g) => g.items[0]!).slice(0, 5);
     <div class="section-head"><h2>稳定机场推荐：从可核对的资料开始</h2><a href="/stable-airports/">全部 {airports.length} 家与证据状态</a></div>
     <div class="notice"><p>按站长推荐顺序列出，<strong>不是稳定性排名</strong>；官网入口为推广链接。所有品牌的稳定性评分目前均为待核实。</p></div>
     <div class="table-scroll"><table>
-      <thead><tr><th>品牌</th><th>周期月付起</th><th>可核对的依据</th><th>先注意</th></tr></thead>
-      <tbody>{featured.map((a) => <tr><th scope="row" style="white-space:nowrap"><a href={`/airports/${a.slug}/`}>{a.name}</a></th><td class="num" style="white-space:nowrap">¥{entryMonthly(a)}</td><td style="min-width:15em">{note(a.slug).basis.replace(/^.*?可核对的依据：/, '')}</td><td style="min-width:15em">{note(a.slug).cautions[0]}</td></tr>)}</tbody>
+      <thead><tr><th>品牌</th><th>核实状态</th><th>周期月付起</th><th>可核对的依据</th><th>先注意</th></tr></thead>
+      <tbody>{featured.map((a) => <tr><th scope="row" style="white-space:nowrap"><a href={`/airports/${a.slug}/`}>{a.name}</a></th><td style="min-width:12em"><span class="chips"><VerifyBadge chip={chip(a.slug, 'website')} /><VerifyBadge chip={chip(a.slug, 'pricing')} /><VerifyBadge chip={chip(a.slug, 'operation')} /></span></td><td class="num" style="white-space:nowrap">¥{entryMonthly(a)}</td><td style="min-width:15em">{note(a.slug).basis.replace(/^.*?可核对的依据：/, '')}</td><td style="min-width:15em">{note(a.slug).cautions[0]}</td></tr>)}</tbody>
     </table></div>
+    <VerifyNote compact />
     <p class="btn-row"><a href="/compare/">套餐与线路比较</a><a href="/tools/plan-matcher/">按需求匹配套餐</a><a href="/stable-airports/2026/">2026 年度稳定机场研究</a></p>
 
     <div class="section-head"><h2>原创网络研究</h2><a href="/articles/">共 {articles.length} 篇</a></div>

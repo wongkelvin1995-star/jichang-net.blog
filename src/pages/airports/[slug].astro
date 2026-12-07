@@ -3,6 +3,9 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Chart from '../../components/Chart.astro';
 import { airports, note, GROUP_LABEL, priceText, CHARTS, entryMonthly } from '../../lib/airports.ts';
+import VerifyBadge from '../../components/VerifyBadge.astro';
+import VerifyNote from '../../components/VerifyNote.astro';
+import { chip, cardChips, itemChip, verification, ITEM_LABEL, type Chip } from '../../lib/verification.ts';
 
 export function getStaticPaths() {
   return airports.map((a) => ({ params: { slug: a.slug }, props: { a } }));
@@ -15,13 +18,23 @@ const entry = entryMonthly(a);
 const dated = a.tests.blocks.map((b) => b.date).filter(Boolean).sort();
 const evidence = a.tests.blocks.length ? `现有测试资料 ${a.tests.blocks.length} 组${dated.length ? `（${dated[0]} 至 ${dated.at(-1)}）` : ''}` : '暂无节点测试资料';
 const regionRows = (b: (typeof a.tests.blocks)[number]) => b.regions as any[];
+const v = verification(a.slug);
+const testChip = (b: (typeof a.tests.blocks)[number], i: number): Chip =>
+  b.lines.some((l) => l.includes('待补充')) ? { key: `${a.slug}:test-${i}`, state: 'pending', icon: 'minus', text: '待补充原图' }
+  : b.kind.startsWith('品牌方') ? { key: `${a.slug}:test-${i}`, state: 'info', icon: 'gauge', text: '品牌方提供 · 已记录' }
+  : { key: `${a.slug}:test-${i}`, state: 'ok', icon: 'gauge', text: '站长实测 · 已记录' };
 ---
 <Base title={`${a.name}网络研究：套餐、线路与测试记录`} description={`${a.name}研究档案：${entry ? `周期套餐月付 ¥${entry} 起，` : ''}含线路与协议、节点地区、订阅与客户端条件、${evidence}、已知限制和购买前注意事项。含推广链接。`}
-  crumbs={[{ label: '稳定机场', href: '/stable-airports/' }, { label: a.name }]}>
+  crumbs={[{ label: '稳定机场', href: '/stable-airports/' }, { label: a.name }]} lastmod={v.verifiedAt}>
   <PageHead kicker="品牌研究档案" h1={`${a.name}${a.nameEn && a.nameEn !== a.name ? `（${a.nameEn}）` : ''}网络研究记录`} lead={n.summary} meta={[`站长资料版本 2026-12-05`, evidence, '稳定性评分：待核实（资料不足）']} />
   <div class="wrap cols" data-pagefind-body>
     <div class="prose" style="max-width:var(--read)">
-      <div class="notice"><p>本页含<strong>推广链接</strong>。套餐、线路与测试数据来自站长或品牌方资料，本站未独立实测；价格与权益以结算页为准。</p></div>
+      <p class="chips">
+        <VerifyBadge chip={chip(a.slug, 'overall')} />
+        {cardChips(a.slug).map((c) => <VerifyBadge chip={c} />)}
+      </p>
+      <p class="small muted">核实日期 {v.verifiedAt} · 各项依据见下方“资料核实”。</p>
+      <div class="notice"><p>本页含<strong>推广链接</strong>。套餐、线路与测试数据来自站长或品牌方资料，价格与权益以结算页为准。</p></div>
 
       <h2>推荐依据与适用人群</h2>
       <p>{n.basis}</p>
@@ -31,6 +44,14 @@ const regionRows = (b: (typeof a.tests.blocks)[number]) => b.regions as any[];
       <h2>已知限制与购买前注意事项</h2>
       <ul>{n.cautions.map((c) => <li>{c}</li>)}</ul>
       {n.conflicts.length > 0 && <><h3>资料中需要核实的出入</h3><ul>{n.conflicts.map((c) => <li>{c}</li>)}</ul></>}
+
+      <h2 id="verification">资料核实</h2>
+      <div class="table-scroll"><table class="verify-table">
+        <thead><tr><th>项目</th><th>状态</th><th>依据与说明</th></tr></thead>
+        <tbody>{ITEM_LABEL.map(([id, label]) => <tr><th scope="row">{label}</th><td><VerifyBadge chip={itemChip(a.slug, id)} /></td><td>{v.items[id]!.note} <span class="small muted">（依据：{v.items[id]!.basis}）</span></td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted">核实日期：{v.verifiedAt}。核实依据：{v.verificationSource}。资料文件指纹：{v.fingerprint}（资料文件变动后需重新核实）。</p>
+      <VerifyNote compact />
 
       <h2>套餐与价格</h2>
       {groups.map((g) => (
@@ -58,9 +79,9 @@ const regionRows = (b: (typeof a.tests.blocks)[number]) => b.regions as any[];
 
       <h2>网络研究记录</h2>
       {a.tests.blocks.length === 0 && <p><span class="tag warn">待核实</span> {a.tests.note || '暂无测试记录'}。在取得可比较的实测资料前，本站不描述它的实际网络表现。</p>}
-      {a.tests.blocks.map((b) => (
+      {a.tests.blocks.map((b, i) => (
         <section>
-          <h3>{b.kind} · {b.when || '时间见下'}</h3>
+          <h3>{b.kind} · {b.when || '时间见下'} <VerifyBadge chip={testChip(b, i)} /></h3>
           {regionRows(b).length > 0 ? (
             <div class="table-scroll"><table>
               {'speedMBs' in regionRows(b)[0] ? (

@@ -2,15 +2,19 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { airports, note, entryMonthly, testStatus } from '../../lib/airports.ts';
+import VerifyBadge from '../../components/VerifyBadge.astro';
+import VerifyNote from '../../components/VerifyNote.astro';
+import { chip, cardChips, verification, LATEST_VERIFIED_AT } from '../../lib/verification.ts';
 const nonExpiring = airports.filter((a) => a.plans.some((p) => p.group === 'nonExpiring'));
 const untested = airports.filter((a) => a.tests.blocks.length === 0);
 ---
 <Base title="稳定机场推荐：依据、限制与测试证据" description={`稳定机场推荐栏目：站长推荐名单 ${airports.length} 家，逐一列出推荐依据、适用人群、套餐限制和测试证据状态。资料不足时不评分，推荐顺序不代表稳定性排名，含推广链接。`}
-  crumbs={[{ label: '稳定机场' }]}>
-  <PageHead kicker="稳定机场研究" h1="稳定机场推荐：先看证据，再看价格" lead="目前的资料不足以给任何一家打稳定性分数。这里告诉你每家有什么证据、缺什么，以及哪类需求可以从哪家开始自己验证。" meta={['最后核对 2026-12-05', '含推广链接']} />
+  crumbs={[{ label: '稳定机场' }]} lastmod={LATEST_VERIFIED_AT}>
+  <PageHead kicker="稳定机场研究" h1="稳定机场推荐：先看证据，再看价格" lead="目前的资料不足以给任何一家打稳定性分数。这里告诉你每家有什么证据、缺什么，以及哪类需求可以从哪家开始自己验证。" meta={[`最后核对 ${LATEST_VERIFIED_AT}`, '含推广链接']} />
   <div class="wrap" data-pagefind-body>
     <div class="notice"><p>列表顺序是<strong>站长推荐顺序</strong>，不是客观稳定性排名。所有官网入口均为推广链接。换机场之前，建议先用<a href="/diagnostics/">诊断工具</a>确认问题是否真的在服务端。</p></div>
 
+    <VerifyNote />
     <h2>按使用场景查看证据</h2>
     <div class="grid">
       <div class="entry"><h3 id="daily">日常使用</h3><p>先按流量和预算缩小范围，用月付验证自己的网络。</p><ul><li><a href="/tools/plan-matcher/">套餐匹配工具</a></li><li><a href="/compare/">全部套餐比较</a></li></ul></div>
@@ -22,7 +26,7 @@ const untested = airports.filter((a) => a.tests.blocks.length === 0);
     </div>
 
     <h2>推荐名单与证据状态</h2>
-    <p class="muted small">“有”表示资料中存在该类记录，不表示结果好坏。暂无任何测试资料的有 {untested.length} 家。</p>
+    <p class="muted small">状态标签的含义：绿色为已核实，橙色为发现出入或记录过旧、待更新，灰色为没有足够证据、待核实。每项依据见各品牌页的“资料核实”表。暂无任何测试资料的有 {untested.length} 家。</p>
     <ul class="list">
       {airports.map((a) => {
         const n = note(a.slug); const s = testStatus(a); const e = entryMonthly(a);
@@ -35,7 +39,12 @@ const untested = airports.filter((a) => a.tests.blocks.length === 0);
                 <p>{n.basis.replace(/^站长推荐名单第 \d+ 位。/, '')}</p>
                 <p><strong>适合：</strong>{n.fit}</p>
                 <p><strong>主要限制：</strong>{n.cautions[0]}</p>
-                <p><span class={`tag ${s.broadband ? 'ok' : ''}`}>时段节点记录：{s.broadband ? '有' : '无'}</span> <span class={`tag ${s.owner ? 'ok' : ''}`}>站长单节点测试：{s.owner ? '有' : '无'}</span> <span class={`tag ${s.brand ? 'ok' : ''}`}>品牌方测试：{s.brand ? '有' : '无'}</span> <span class="tag warn">稳定性评分：待核实</span></p>
+                <p class="chips">
+                  <VerifyBadge chip={chip(a.slug, 'overall')} />
+                  {cardChips(a.slug).map((c) => <VerifyBadge chip={c} />)}
+                  <span class="vb">稳定性评分：待核实</span>
+                </p>
+                <p class="small muted">{s.broadband ? '有分时段节点记录；' : ''}{s.owner ? '有站长单节点测试；' : ''}{s.brand ? '有品牌方测速；' : ''}{!s.broadband && !s.owner && !s.brand ? '暂无测试资料；' : ''}核实日期 {verification(a.slug).verifiedAt}</p>
                 <p><a href={a.promoUrl} rel="sponsored nofollow noopener" target="_blank">官网（推广链接）</a></p>
               </div>
             </div>

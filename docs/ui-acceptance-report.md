@@ -28,4 +28,9 @@
 复制到剪贴板与 CSV 下载按钮未做实际点击验证。
 
 ## 设计与字体
-按指定配色与字体栈实现。仅自托管 Inter；中文使用系统字体回退（未打包 Noto Sans SC 以控制体积）。仅在 Windows 上目检；未在真实 iOS、Android、macOS 设备或 Safari、Firefox 上测试。未做无障碍专项审计。
+按指定配色实现；字体栈为 Noto Sans SC → PingFang SC → Microsoft YaHei → Hiragino Sans GB → sans-serif，均使用系统已安装字体（未打包字体文件）。仅在 Windows 上目检；未在真实 iOS、Android、macOS 设备或 Safari、Firefox 上测试。未做无障碍专项审计。
+
+## 2026-12-07 核实标签与字体调整
+- 标签 12.5px，正文 16px（手机 15px），行高 1.75；字体栈统一为 Noto Sans SC、PingFang SC、Microsoft YaHei、Hiragino Sans GB、sans-serif（已移除 Inter）。
+- 在 360、768、1366 宽度检查 89 个页面：无页面级横向溢出；首轮发现品牌页核实表在手机上需左右滚动，已改为逐项堆叠后复测。
+- 比较页、首页推荐表、测试页的状态标签位于可横向滚动的表格内，窄屏下需要滑动查看，属于既有表格行为。

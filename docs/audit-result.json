@@ -3,7 +3,7 @@
     "pages": 91,
     "indexable": 89,
     "sitemap": 89,
-    "internalLinks": 3279,
+    "internalLinks": 3375,
     "externalLinks": 47,
     "articles": 30,
     "articleHan": [
@@ -16,6 +16,12 @@
       994
     ],
     "airports": 20,
+    "verification": {
+      "verified": 14,
+      "update": 6,
+      "pending": 0
+    },
+    "chips": 429,
     "errors": 0,
     "warnings": 0
   },

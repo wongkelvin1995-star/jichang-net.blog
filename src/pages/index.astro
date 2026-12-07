@@ -91,8 +91,9 @@ const faq = FAQ.map((g) => g.items[0]!).slice(0, 5);
     <div class="notice"><p>按站长推荐顺序列出，<strong>不是稳定性排名</strong>；官网入口为推广链接。所有品牌的稳定性评分目前均为待核实。</p></div>
     <div class="table-scroll"><table>
       <thead><tr><th>品牌</th><th>核实状态</th><th>周期月付起</th><th>可核对的依据</th><th>先注意</th></tr></thead>
-      <tbody>{featured.map((a) => <tr><th scope="row" style="white-space:nowrap"><a href={`/airports/${a.slug}/`}>{a.name}</a></th><td style="min-width:12em"><span class="chips"><VerifyBadge chip={chip(a.slug, 'website')} /><VerifyBadge chip={chip(a.slug, 'pricing')} /><VerifyBadge chip={chip(a.slug, 'operation')} /></span></td><td class="num" style="white-space:nowrap">¥{entryMonthly(a)}</td><td style="min-width:15em">{note(a.slug).basis.replace(/^.*?可核对的依据：/, '')}</td><td style="min-width:15em">{note(a.slug).cautions[0]}</td></tr>)}</tbody>
+      <tbody>{featured.map((a) => <tr><th scope="row" style="white-space:nowrap"><a href={`/airports/${a.slug}/`}>{a.name}</a></th><td style="min-width:12em"><span class="chips">{(['website', 'pricing', 'operation'] as const).map((k) => chip(a.slug, k)).filter((c) => c.state === 'ok').map((c) => <VerifyBadge chip={c} />)}</span></td><td class="num" style="white-space:nowrap">¥{entryMonthly(a)}</td><td style="min-width:15em">{note(a.slug).basis.replace(/^.*?可核对的依据：/, '')}</td><td style="min-width:15em">{note(a.slug).cautions[0]}</td></tr>)}</tbody>
     </table></div>
+    <p class="small muted">此表只显示已通过的项目；每项依据（测试记录、访问检查或站长确认）见各品牌页的“资料核实”。</p>
     <VerifyNote compact />
     <p class="btn-row"><a href="/compare/">套餐与线路比较</a><a href="/tools/plan-matcher/">按需求匹配套餐</a><a href="/stable-airports/2026/">2026 年度稳定机场研究</a></p>
 

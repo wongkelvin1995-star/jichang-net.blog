@@ -29,15 +29,17 @@ test('资料文件变动后核实数据必须重新生成（指纹一致）', ()
   }
 });
 
-test('“正常运营”必须有窗口期内带日期的记录', () => {
+const owner = json('src/data/owner-confirmations.json');
+const byOwner = (item: any) => item.basis.startsWith('站长确认');
+
+test('“正常运营”必须有窗口期内的测试记录或站长确认', () => {
   for (const a of airports) {
     const v = ver.brands[a.slug];
     const dates = a.tests.blocks.map((b: any) => b.date).filter(Boolean).sort();
-    if (v.operationalStatus === 'normal') {
-      assert.ok(dates.length, `${a.name} 无记录却标正常运营`);
-      assert.ok(day(v.verifiedAt) - day(dates.at(-1)) <= ver.operationWindowDays, `${a.name} 记录已过期`);
-    }
-    if (!dates.length) assert.equal(v.operationalStatus, 'unverified', a.name);
+    if (v.operationalStatus !== 'normal') continue;
+    const evidence = byOwner(v.items.operation) ? (owner.connected[a.slug] ?? owner.confirmedAt) : dates.at(-1);
+    assert.ok(evidence, `${a.name} 无依据却标正常运营`);
+    assert.ok(day(v.verifiedAt) - day(evidence) <= ver.operationWindowDays, `${a.name} 依据已过期`);
   }
 });
 
@@ -57,7 +59,7 @@ test('官网已核实必须有成功的访问记录且无跨域跳转', () => {
     const l = links.results[a.slug];
     assert.ok(l && l.url === a.promoUrl, `${a.name} 访问记录缺失或与入口不一致`);
     if (v.officialWebsiteVerified) {
-      assert.ok(l.ok && l.finalHost === new URL(a.promoUrl).host, a.name);
+      assert.ok(l.ok && (l.finalHost === new URL(a.promoUrl).host || l.finalHost === owner.officialDomains[a.slug]), a.name);
     }
   }
 });
@@ -70,12 +72,14 @@ test('价格已核实的品牌没有折算异常标记，有异常的不得标�
   }
 });
 
-test('仍无证据的项目保持待核实，不被批量改成已核实', () => {
+test('没有独立证据的项目只能以“站长确认”标为已核实，并注明依据', () => {
   for (const a of airports) {
     const v = ver.brands[a.slug];
-    for (const k of ['client', 'payment', 'support', 'coupon']) assert.notEqual(v.items[k].state, 'ok', `${a.name}.${k}`);
-    assert.equal(v.clientVerified, false);
-    assert.equal(v.couponVerified, false);
+    for (const k of ['client', 'payment', 'support', 'coupon']) {
+      if (v.items[k].state === 'ok') assert.ok(byOwner(v.items[k]), `${a.name}.${k} 缺少依据`);
+    }
+    // 站长确认不能凭空产生测速记录
+    if (!a.tests.blocks.length) assert.equal(v.speedTestVerified, 'none', a.name);
   }
   assert.ok(existsSync(new URL('src/data/link-checks.json', root)));
 });

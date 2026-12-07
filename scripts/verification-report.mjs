@@ -49,6 +49,11 @@ for (const a of airports) {
   const rows = keys.filter((k) => v.items[k].state === 'update' && k !== 'subscription').map((k) => `- **${LABEL[k]}**：${v.items[k].note}`);
   if (rows.length) md += `### ${a.name}\n\n${rows.join('\n')}\n\n`;
 }
-md += `### 全部品牌共通\n\n- **第三方订阅兼容性**：2026-11-06 的通知称暂停订阅链接，品牌资料写联系客服获取。站长已确认保持现有写法，状态因两份资料并存而标待更新。\n- **客户端、优惠码、支付方式、客服渠道**：只有站长资料，没有独立验证，保持待核实。若站长能提供结算页截图、客服答复记录，可逐项升级。\n\n## 尚无任何测试资料的品牌\n\n${airports.filter((a) => !a.tests.blocks.length).map((a) => a.name).join('、')}。节点、协议、运营、测速四项因此均为待核实。\n`;
+md += `## 依据为“站长确认”的项目\n\n这些项目是站长声明已核对，本站没有独立验证。若有结算页截图、连接记录或客服答复，建议留存。\n\n| 品牌 | 项目 |\n|---|---|\n`;
+for (const a of airports) {
+  const own = keys.filter((k) => ver.brands[a.slug].items[k].basis.startsWith('站长确认')).map((k) => LABEL[k]);
+  if (own.length) md += `| ${a.name} | ${own.join('、')} |\n`;
+}
+md += `\n运营状态的站长确认有效期为 ${ver.operationWindowDays} 天，过期后重新运行脚本会变回待更新。\n\n## 尚无任何测试资料的品牌\n\n${airports.filter((a) => !a.tests.blocks.length).map((a) => a.name).join('、')}。测速状态为待核实。\n`;
 writeFileSync(join(ROOT, 'docs/verification-report.md'), md);
 console.log('docs/verification-report.md 已生成');

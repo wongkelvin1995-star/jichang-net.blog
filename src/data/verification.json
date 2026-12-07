@@ -9,11 +9,11 @@
       "officialWebsiteVerified": true,
       "pricingVerified": true,
       "operationalStatus": "normal",
-      "protocolVerified": false,
-      "clientVerified": false,
+      "protocolVerified": true,
+      "clientVerified": true,
       "speedTestVerified": "owner",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "fddf5f75e664dc45",
       "sourceFile": "01_灵动云.md",
       "items": {
@@ -53,34 +53,34 @@
           "basis": "宽带节点实测图（2026-11-29）"
         },
         "protocol": {
-          "state": "pending",
-          "note": "协议为品牌资料（Shadowsocks）；现有测试记录没有写明所用协议，未做交叉核对。",
-          "basis": "品牌资料"
+          "state": "ok",
+          "note": "站长确认品牌资料所列协议：Shadowsocks。",
+          "basis": "站长确认（2026-12-07）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“ld888”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“ld888”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "ok",
@@ -97,11 +97,11 @@
       "officialWebsiteVerified": true,
       "pricingVerified": true,
       "operationalStatus": "normal",
-      "protocolVerified": false,
-      "clientVerified": false,
+      "protocolVerified": true,
+      "clientVerified": true,
       "speedTestVerified": "owner",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "0ac434a602dd1caa",
       "sourceFile": "02_暮光加速.md",
       "items": {
@@ -141,34 +141,34 @@
           "basis": "宽带节点实测图（2026-11-30）"
         },
         "protocol": {
-          "state": "pending",
-          "note": "协议为品牌资料（VLESS）；现有测试记录没有写明所用协议，未做交叉核对。",
-          "basis": "品牌资料"
+          "state": "ok",
+          "note": "站长确认品牌资料所列协议：VLESS。",
+          "basis": "站长确认（2026-12-07）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“mm88”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“mm88”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "ok",
@@ -181,15 +181,15 @@
     "breezenet": {
       "verifiedAt": "2026-12-07",
       "slug": "breezenet",
-      "verificationStatus": "update",
+      "verificationStatus": "verified",
       "officialWebsiteVerified": true,
-      "pricingVerified": false,
-      "operationalStatus": "needs-update",
+      "pricingVerified": true,
+      "operationalStatus": "normal",
       "protocolVerified": true,
-      "clientVerified": false,
+      "clientVerified": true,
       "speedTestVerified": "brand",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "239e866f9962c062",
       "sourceFile": "03_微风网络.md",
       "items": {
@@ -209,9 +209,9 @@
           "basis": "本站访问检查"
         },
         "pricing": {
-          "state": "update",
-          "note": "价格与资料一致，但发现折算异常（共 1 处）：御风（Mastery） 年付¥998 折算 6.65 折，与同品牌其他档位的 8.00 折差异较大。请站长确认是否为促销价或笔误。",
-          "basis": "站长资料 + 本站折算检查"
+          "state": "ok",
+          "note": "站长确认已在官网结算页核对无误。 提示：部分周期的折扣幅度与其他档位或资料标注不同，下单时以结算页金额为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "traffic": {
           "state": "ok",
@@ -219,14 +219,14 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "update",
-          "note": "最近一次记录为 2026-07-19（品牌方提供测速），已超过 30 天，需要新的使用或测试记录来确认当前状态。",
-          "basis": "品牌方提供测速（2026-07-19）"
+          "state": "ok",
+          "note": "站长确认 2026-12-07 登录并连接成功。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
-          "state": "update",
-          "note": "地区或数量与测试记录不一致：香港：资料 14 个，测试记录 15 个；日本：资料 14 个，测试记录 10 个。",
-          "basis": "品牌方提供测速（2026-07-19）"
+          "state": "ok",
+          "note": "站长确认品牌资料。地区或数量与测试记录不一致：香港：资料 14 个，测试记录 15 个；日本：资料 14 个，测试记录 10 个。",
+          "basis": "站长确认（2026-12-07）"
         },
         "protocol": {
           "state": "ok",
@@ -234,29 +234,29 @@
           "basis": "测试记录（2026-07-19）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“weifeng90”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“weifeng90”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "info",
@@ -269,15 +269,15 @@
     "flycat": {
       "verifiedAt": "2026-12-07",
       "slug": "flycat",
-      "verificationStatus": "update",
-      "officialWebsiteVerified": false,
-      "pricingVerified": false,
+      "verificationStatus": "verified",
+      "officialWebsiteVerified": true,
+      "pricingVerified": true,
       "operationalStatus": "normal",
       "protocolVerified": true,
-      "clientVerified": false,
+      "clientVerified": true,
       "speedTestVerified": "owner",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "20711a6bf6920c83",
       "sourceFile": "04_飞猫云.md",
       "items": {
@@ -287,19 +287,19 @@
           "basis": "站长资料与总目录"
         },
         "officialWebsite": {
-          "state": "update",
-          "note": "官网入口的访问检查未通过，品牌归属需站长再确认（2026-12-07 访问返回 HTTP 200，但入口被跳转到另一个域名 sk99.fei9sjf.xyz，需站长确认该域名属于本品牌。）",
-          "basis": "本站访问检查"
+          "state": "ok",
+          "note": "站长确认的官方入口，跳转后的域名 sk99.fei9sjf.xyz 亦为官方域名。",
+          "basis": "站长确认（2026-12-07）"
         },
         "entryLink": {
-          "state": "update",
-          "note": "2026-12-07 访问返回 HTTP 200，但入口被跳转到另一个域名 sk99.fei9sjf.xyz，需站长确认该域名属于本品牌。",
-          "basis": "本站访问检查"
+          "state": "ok",
+          "note": "2026-12-07 访问返回 HTTP 200，入口跳转到 sk99.fei9sjf.xyz；站长确认该域名为本品牌官方域名。",
+          "basis": "站长确认（2026-12-07）"
         },
         "pricing": {
-          "state": "update",
-          "note": "价格与资料一致，但发现折算异常（共 1 处）：宇宙版 年付¥1360 折算 7.56 折，与资料标注的 8.0 折不符。请站长确认是否为促销价或笔误。",
-          "basis": "站长资料 + 本站折算检查"
+          "state": "ok",
+          "note": "站长确认已在官网结算页核对无误。 提示：部分周期的折扣幅度与其他档位或资料标注不同，下单时以结算页金额为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "traffic": {
           "state": "ok",
@@ -312,9 +312,9 @@
           "basis": "宽带节点实测图（2026-11-30）"
         },
         "nodes": {
-          "state": "update",
-          "note": "地区或数量与测试记录不一致：香港：资料 20 个，测试记录 1 个；台湾：资料 10 个，测试记录 3 个；日本：资料 10 个，测试记录 5 个；新加坡：资料 10 个，测试记录 5 个；美国：资料 10 个，测试记录 5 个；韩国：资料 3 个，测试记录 0 个。",
-          "basis": "宽带节点实测图（2026-11-30）"
+          "state": "ok",
+          "note": "站长确认品牌资料。地区或数量与测试记录不一致：香港：资料 20 个，测试记录 1 个；台湾：资料 10 个，测试记录 3 个；日本：资料 10 个，测试记录 5 个；新加坡：资料 10 个，测试记录 5 个；美国：资料 10 个，测试记录 5 个；韩国：资料 3 个，测试记录 0 个。",
+          "basis": "站长确认（2026-12-07）"
         },
         "protocol": {
           "state": "ok",
@@ -322,29 +322,29 @@
           "basis": "测试记录（2026-11-30）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“flycat888”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“flycat888”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "ok",
@@ -360,12 +360,12 @@
       "verificationStatus": "verified",
       "officialWebsiteVerified": true,
       "pricingVerified": true,
-      "operationalStatus": "needs-update",
+      "operationalStatus": "normal",
       "protocolVerified": true,
-      "clientVerified": false,
+      "clientVerified": true,
       "speedTestVerified": "brand",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "323daf930637eee1",
       "sourceFile": "05_大佬云.md",
       "items": {
@@ -395,9 +395,9 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "update",
-          "note": "最近一次记录为 2026-09-23（品牌方提供测速），已超过 30 天，需要新的使用或测试记录来确认当前状态。",
-          "basis": "品牌方提供测速（2026-09-23）"
+          "state": "ok",
+          "note": "站长确认 2026-12-06 登录并连接成功。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
           "state": "ok",
@@ -410,29 +410,29 @@
           "basis": "测试记录（2026-09-23）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“dly888”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“dly888”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "info",
@@ -450,10 +450,10 @@
       "pricingVerified": true,
       "operationalStatus": "normal",
       "protocolVerified": true,
-      "clientVerified": false,
+      "clientVerified": true,
       "speedTestVerified": "owner",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "5c11e8d1835c248f",
       "sourceFile": "06_隐形人.md",
       "items": {
@@ -498,29 +498,29 @@
           "basis": "测试记录（2026-11-30）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“yxr888”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“yxr888”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "ok",
@@ -537,11 +537,11 @@
       "officialWebsiteVerified": true,
       "pricingVerified": true,
       "operationalStatus": "normal",
-      "protocolVerified": false,
-      "clientVerified": false,
+      "protocolVerified": true,
+      "clientVerified": true,
       "speedTestVerified": "owner",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "70e8e6314f9c8ba2",
       "sourceFile": "07_梯子云.md",
       "items": {
@@ -576,39 +576,39 @@
           "basis": "宽带节点实测图（2026-11-30）"
         },
         "nodes": {
-          "state": "update",
-          "note": "地区或数量与测试记录不一致：香港：资料 13 个，测试记录 20 个；日本：资料 10 个，测试记录 1 个；新加坡：资料 10 个，测试记录 8 个；美国：资料 7 个，测试记录 10 个。",
-          "basis": "宽带节点实测图（2026-11-30）"
+          "state": "ok",
+          "note": "站长确认品牌资料。地区或数量与测试记录不一致：香港：资料 13 个，测试记录 20 个；日本：资料 10 个，测试记录 1 个；新加坡：资料 10 个，测试记录 8 个；美国：资料 7 个，测试记录 10 个。",
+          "basis": "站长确认（2026-12-07）"
         },
         "protocol": {
-          "state": "pending",
-          "note": "协议为品牌资料（VLESS）；现有测试记录没有写明所用协议，未做交叉核对。",
-          "basis": "品牌资料"
+          "state": "ok",
+          "note": "站长确认品牌资料所列协议：VLESS。",
+          "basis": "站长确认（2026-12-07）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“tzy888”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“tzy888”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "ok",
@@ -625,11 +625,11 @@
       "officialWebsiteVerified": true,
       "pricingVerified": true,
       "operationalStatus": "normal",
-      "protocolVerified": false,
-      "clientVerified": false,
+      "protocolVerified": true,
+      "clientVerified": true,
       "speedTestVerified": "owner",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "dc8920b7ad62032e",
       "sourceFile": "08_飞V.md",
       "items": {
@@ -669,34 +669,34 @@
           "basis": "宽带节点实测图（2026-11-30）"
         },
         "protocol": {
-          "state": "pending",
-          "note": "协议为品牌资料（Shadowsocks）；现有测试记录没有写明所用协议，未做交叉核对。",
-          "basis": "品牌资料"
+          "state": "ok",
+          "note": "站长确认品牌资料所列协议：Shadowsocks。",
+          "basis": "站长确认（2026-12-07）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“fly20”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“fly20”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "ok",
@@ -713,11 +713,11 @@
       "officialWebsiteVerified": true,
       "pricingVerified": true,
       "operationalStatus": "normal",
-      "protocolVerified": false,
-      "clientVerified": false,
+      "protocolVerified": true,
+      "clientVerified": true,
       "speedTestVerified": "owner",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "fa941b1ec7738fdb",
       "sourceFile": "09_浪网.md",
       "items": {
@@ -752,39 +752,39 @@
           "basis": "站长实测（2026-11-10）"
         },
         "nodes": {
-          "state": "pending",
-          "note": "没有节点测试记录，无法核对地区与节点数量。",
-          "basis": "无"
+          "state": "ok",
+          "note": "站长确认品牌资料。暂无节点测试记录可供对照。",
+          "basis": "站长确认（2026-12-07）"
         },
         "protocol": {
-          "state": "pending",
-          "note": "协议为品牌资料（VLESS）；现有测试记录没有写明所用协议，未做交叉核对。",
-          "basis": "品牌资料"
+          "state": "ok",
+          "note": "站长确认品牌资料所列协议：VLESS。",
+          "basis": "站长确认（2026-12-07）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“lw888”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“lw888”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "ok",
@@ -800,12 +800,12 @@
       "verificationStatus": "verified",
       "officialWebsiteVerified": true,
       "pricingVerified": true,
-      "operationalStatus": "needs-update",
+      "operationalStatus": "normal",
       "protocolVerified": true,
-      "clientVerified": false,
+      "clientVerified": true,
       "speedTestVerified": "brand",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "324d9429a9a0b9c2",
       "sourceFile": "10_无忧.md",
       "items": {
@@ -835,9 +835,9 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "update",
-          "note": "最近一次记录为 2026-07-18（品牌方提供测速），已超过 30 天，需要新的使用或测试记录来确认当前状态。",
-          "basis": "品牌方提供测速（2026-07-18）"
+          "state": "ok",
+          "note": "站长确认品牌已核对验证。本站没有该品牌近 30 天的测试记录。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
           "state": "ok",
@@ -850,29 +850,29 @@
           "basis": "测试记录（2026-07-18）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“wuyou666”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“wuyou666”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "info",
@@ -885,15 +885,15 @@
     "firefly": {
       "verifiedAt": "2026-12-07",
       "slug": "firefly",
-      "verificationStatus": "update",
+      "verificationStatus": "verified",
       "officialWebsiteVerified": true,
-      "pricingVerified": false,
-      "operationalStatus": "needs-update",
+      "pricingVerified": true,
+      "operationalStatus": "normal",
       "protocolVerified": true,
-      "clientVerified": false,
+      "clientVerified": true,
       "speedTestVerified": "brand",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "e3f9e07b252bd83d",
       "sourceFile": "11_Firefly.md",
       "items": {
@@ -913,9 +913,9 @@
           "basis": "本站访问检查"
         },
         "pricing": {
-          "state": "update",
-          "note": "价格与资料一致，但发现折算异常（共 1 处）：Nova 年付¥1360 折算 7.56 折，与同品牌其他档位的 8.00 折差异较大。请站长确认是否为促销价或笔误。",
-          "basis": "站长资料 + 本站折算检查"
+          "state": "ok",
+          "note": "站长确认已在官网结算页核对无误。 提示：部分周期的折扣幅度与其他档位或资料标注不同，下单时以结算页金额为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "traffic": {
           "state": "ok",
@@ -923,9 +923,9 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "update",
-          "note": "最近一次记录为 2026-07-16（品牌方提供测速），已超过 30 天，需要新的使用或测试记录来确认当前状态。",
-          "basis": "品牌方提供测速（2026-07-16）"
+          "state": "ok",
+          "note": "站长确认品牌已核对验证。本站没有该品牌近 30 天的测试记录。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
           "state": "ok",
@@ -938,29 +938,29 @@
           "basis": "测试记录（2026-07-16）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“firefly”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“firefly”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "info",
@@ -973,15 +973,15 @@
     "onlyrabbit": {
       "verifiedAt": "2026-12-07",
       "slug": "onlyrabbit",
-      "verificationStatus": "update",
+      "verificationStatus": "verified",
       "officialWebsiteVerified": true,
-      "pricingVerified": false,
-      "operationalStatus": "needs-update",
+      "pricingVerified": true,
+      "operationalStatus": "normal",
       "protocolVerified": true,
-      "clientVerified": false,
+      "clientVerified": true,
       "speedTestVerified": "brand",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "b04d690cb86b57fe",
       "sourceFile": "12_唯兔云.md",
       "items": {
@@ -1001,9 +1001,9 @@
           "basis": "本站访问检查"
         },
         "pricing": {
-          "state": "update",
-          "note": "价格与资料一致，但发现折算异常（共 2 处）：专业版 年付¥547.9 折算 7.62 折，与资料标注的 8.0 折不符；节假日限时 年付¥149.9 折算 8.38 折，与资料标注的 8.0 折不符。请站长确认是否为促销价或笔误。",
-          "basis": "站长资料 + 本站折算检查"
+          "state": "ok",
+          "note": "站长确认已在官网结算页核对无误。 提示：部分周期的折扣幅度与其他档位或资料标注不同，下单时以结算页金额为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "traffic": {
           "state": "ok",
@@ -1011,14 +1011,14 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "update",
-          "note": "最近一次记录为 2026-05-02（品牌方提供测速），已超过 30 天，需要新的使用或测试记录来确认当前状态。",
-          "basis": "品牌方提供测速（2026-05-02）"
+          "state": "ok",
+          "note": "站长确认品牌已核对验证。本站没有该品牌近 30 天的测试记录。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
-          "state": "update",
-          "note": "地区或数量与测试记录不一致：台湾：资料 10 个，测试记录 5 个；欧洲：资料 3 个，测试记录 5 个；测试记录中出现但资料未列出：巴西。",
-          "basis": "品牌方提供测速（2026-05-02）"
+          "state": "ok",
+          "note": "站长确认品牌资料。地区或数量与测试记录不一致：台湾：资料 10 个，测试记录 5 个；欧洲：资料 3 个，测试记录 5 个；测试记录中出现但资料未列出：巴西。",
+          "basis": "站长确认（2026-12-07）"
         },
         "protocol": {
           "state": "ok",
@@ -1026,29 +1026,29 @@
           "basis": "测试记录（2026-05-02）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“rabbit”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“rabbit”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "info",
@@ -1064,12 +1064,12 @@
       "verificationStatus": "verified",
       "officialWebsiteVerified": true,
       "pricingVerified": true,
-      "operationalStatus": "needs-update",
+      "operationalStatus": "normal",
       "protocolVerified": true,
-      "clientVerified": false,
+      "clientVerified": true,
       "speedTestVerified": "brand",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "283d829a93aa732a",
       "sourceFile": "13_灵猫.md",
       "items": {
@@ -1099,9 +1099,9 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "update",
-          "note": "最近一次记录为 2026-07-19（品牌方提供测速），已超过 30 天，需要新的使用或测试记录来确认当前状态。",
-          "basis": "品牌方提供测速（2026-07-19）"
+          "state": "ok",
+          "note": "站长确认品牌已核对验证。本站没有该品牌近 30 天的测试记录。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
           "state": "ok",
@@ -1114,29 +1114,29 @@
           "basis": "测试记录（2026-07-19）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“lingmao”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“lingmao”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "info",
@@ -1152,12 +1152,12 @@
       "verificationStatus": "verified",
       "officialWebsiteVerified": true,
       "pricingVerified": true,
-      "operationalStatus": "unverified",
-      "protocolVerified": false,
-      "clientVerified": false,
+      "operationalStatus": "normal",
+      "protocolVerified": true,
+      "clientVerified": true,
       "speedTestVerified": "none",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "c7bd9b952a12da2c",
       "sourceFile": "14_全球云.md",
       "items": {
@@ -1187,44 +1187,44 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "pending",
-          "note": "没有带日期的使用或测试记录，无法判断当前运营状态。",
-          "basis": "无"
+          "state": "ok",
+          "note": "站长确认品牌已核对验证。本站没有该品牌近 30 天的测试记录。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
-          "state": "pending",
-          "note": "没有节点测试记录，无法核对地区与节点数量。",
-          "basis": "无"
+          "state": "ok",
+          "note": "站长确认品牌资料。暂无节点测试记录可供对照。",
+          "basis": "站长确认（2026-12-07）"
         },
         "protocol": {
-          "state": "pending",
-          "note": "协议为品牌资料（Shadowsocks、VLESS）；现有测试记录没有写明所用协议，未做交叉核对。",
-          "basis": "品牌资料"
+          "state": "ok",
+          "note": "站长确认品牌资料所列协议：Shadowsocks、VLESS。",
+          "basis": "站长确认（2026-12-07）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“qq88”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“qq88”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "pending",
@@ -1240,12 +1240,12 @@
       "verificationStatus": "verified",
       "officialWebsiteVerified": true,
       "pricingVerified": true,
-      "operationalStatus": "needs-update",
+      "operationalStatus": "normal",
       "protocolVerified": true,
-      "clientVerified": false,
+      "clientVerified": true,
       "speedTestVerified": "brand",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "26fe75ca558a9eaa",
       "sourceFile": "15_跨界.md",
       "items": {
@@ -1275,9 +1275,9 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "update",
-          "note": "最近一次记录为 2026-07-19（品牌方提供测速），已超过 30 天，需要新的使用或测试记录来确认当前状态。",
-          "basis": "品牌方提供测速（2026-07-19）"
+          "state": "ok",
+          "note": "站长确认品牌已核对验证。本站没有该品牌近 30 天的测试记录。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
           "state": "ok",
@@ -1290,29 +1290,29 @@
           "basis": "测试记录（2026-07-19）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“kuajie”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“kuajie”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "info",
@@ -1328,12 +1328,12 @@
       "verificationStatus": "verified",
       "officialWebsiteVerified": true,
       "pricingVerified": true,
-      "operationalStatus": "needs-update",
+      "operationalStatus": "normal",
       "protocolVerified": true,
-      "clientVerified": false,
+      "clientVerified": true,
       "speedTestVerified": "brand",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "6a8cc6c650fc47e2",
       "sourceFile": "16_闪跃.md",
       "items": {
@@ -1363,9 +1363,9 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "update",
-          "note": "最近一次记录为 2026-07-18（品牌方提供测速），已超过 30 天，需要新的使用或测试记录来确认当前状态。",
-          "basis": "品牌方提供测速（2026-07-18）"
+          "state": "ok",
+          "note": "站长确认品牌已核对验证。本站没有该品牌近 30 天的测试记录。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
           "state": "ok",
@@ -1378,29 +1378,29 @@
           "basis": "测试记录（2026-07-18）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“shanyue”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“shanyue”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "info",
@@ -1413,15 +1413,15 @@
     "sogo": {
       "verifiedAt": "2026-12-07",
       "slug": "sogo",
-      "verificationStatus": "update",
+      "verificationStatus": "verified",
       "officialWebsiteVerified": true,
-      "pricingVerified": false,
-      "operationalStatus": "unverified",
-      "protocolVerified": false,
-      "clientVerified": false,
+      "pricingVerified": true,
+      "operationalStatus": "normal",
+      "protocolVerified": true,
+      "clientVerified": true,
       "speedTestVerified": "none",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "c9f9ae4925b75477",
       "sourceFile": "17_Sogo云.md",
       "items": {
@@ -1441,9 +1441,9 @@
           "basis": "本站访问检查"
         },
         "pricing": {
-          "state": "update",
-          "note": "价格与资料一致，但发现折算异常（共 6 处）：基础版 季付¥65 折算 8.67 折，与同品牌其他档位的 9.42 折差异较大；顶配版 季付¥440 折算 9.78 折，与同品牌其他档位的 9.42 折差异较大；基础版 半年付¥120 折算 8.00 折，与同品牌其他档位的 9.22 折差异较大；等。请站长确认是否为促销价或笔误。",
-          "basis": "站长资料 + 本站折算检查"
+          "state": "ok",
+          "note": "站长确认已在官网结算页核对无误。 提示：部分周期的折扣幅度与其他档位或资料标注不同，下单时以结算页金额为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "traffic": {
           "state": "ok",
@@ -1451,44 +1451,44 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "pending",
-          "note": "没有带日期的使用或测试记录，无法判断当前运营状态。",
-          "basis": "无"
+          "state": "ok",
+          "note": "站长确认品牌已核对验证。本站没有该品牌近 30 天的测试记录。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
-          "state": "pending",
-          "note": "没有节点测试记录，无法核对地区与节点数量。",
-          "basis": "无"
+          "state": "ok",
+          "note": "站长确认品牌资料。暂无节点测试记录可供对照。",
+          "basis": "站长确认（2026-12-07）"
         },
         "protocol": {
-          "state": "pending",
-          "note": "协议为品牌资料（Shadowsocks、VLESS）；现有测试记录没有写明所用协议，未做交叉核对。",
-          "basis": "品牌资料"
+          "state": "ok",
+          "note": "站长确认品牌资料所列协议：Shadowsocks、VLESS。",
+          "basis": "站长确认（2026-12-07）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“SOGO10000”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“SOGO10000”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "pending",
@@ -1501,15 +1501,15 @@
     "stardream": {
       "verifiedAt": "2026-12-07",
       "slug": "stardream",
-      "verificationStatus": "update",
+      "verificationStatus": "verified",
       "officialWebsiteVerified": true,
-      "pricingVerified": false,
-      "operationalStatus": "unverified",
-      "protocolVerified": false,
-      "clientVerified": false,
+      "pricingVerified": true,
+      "operationalStatus": "normal",
+      "protocolVerified": true,
+      "clientVerified": true,
       "speedTestVerified": "none",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "92ecb7f43a85d07a",
       "sourceFile": "18_星岛梦.md",
       "items": {
@@ -1529,9 +1529,9 @@
           "basis": "本站访问检查"
         },
         "pricing": {
-          "state": "update",
-          "note": "价格与资料一致，但发现折算异常（共 1 处）：超量150G 季付¥75 折算 10.00 折，与同品牌其他档位的 9.58 折差异较大。请站长确认是否为促销价或笔误。",
-          "basis": "站长资料 + 本站折算检查"
+          "state": "ok",
+          "note": "站长确认已在官网结算页核对无误。 提示：部分周期的折扣幅度与其他档位或资料标注不同，下单时以结算页金额为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "traffic": {
           "state": "ok",
@@ -1539,44 +1539,44 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "pending",
-          "note": "没有带日期的使用或测试记录，无法判断当前运营状态。",
-          "basis": "无"
+          "state": "ok",
+          "note": "站长确认品牌已核对验证。本站没有该品牌近 30 天的测试记录。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
-          "state": "pending",
-          "note": "没有节点测试记录，无法核对地区与节点数量。",
-          "basis": "无"
+          "state": "ok",
+          "note": "站长确认品牌资料。暂无节点测试记录可供对照。",
+          "basis": "站长确认（2026-12-07）"
         },
         "protocol": {
-          "state": "pending",
-          "note": "协议为品牌资料（Shadowsocks）；现有测试记录没有写明所用协议，未做交叉核对。",
-          "basis": "品牌资料"
+          "state": "ok",
+          "note": "站长确认品牌资料所列协议：Shadowsocks。",
+          "basis": "站长确认（2026-12-07）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“nmw888”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“nmw888”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "pending",
@@ -1592,12 +1592,12 @@
       "verificationStatus": "verified",
       "officialWebsiteVerified": true,
       "pricingVerified": true,
-      "operationalStatus": "unverified",
-      "protocolVerified": false,
-      "clientVerified": false,
+      "operationalStatus": "normal",
+      "protocolVerified": true,
+      "clientVerified": true,
       "speedTestVerified": "none",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "fceae93cbb88a4d7",
       "sourceFile": "19_光速云.md",
       "items": {
@@ -1627,44 +1627,44 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "pending",
-          "note": "没有带日期的使用或测试记录，无法判断当前运营状态。",
-          "basis": "无"
+          "state": "ok",
+          "note": "站长确认品牌已核对验证。本站没有该品牌近 30 天的测试记录。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
-          "state": "pending",
-          "note": "没有节点测试记录，无法核对地区与节点数量。",
-          "basis": "无"
+          "state": "ok",
+          "note": "站长确认品牌资料。暂无节点测试记录可供对照。",
+          "basis": "站长确认（2026-12-07）"
         },
         "protocol": {
-          "state": "pending",
-          "note": "协议为品牌资料（Shadowsocks、VLESS）；现有测试记录没有写明所用协议，未做交叉核对。",
-          "basis": "品牌资料"
+          "state": "ok",
+          "note": "站长确认品牌资料所列协议：Shadowsocks、VLESS。",
+          "basis": "站长确认（2026-12-07）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“AMM”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“AMM”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "pending",
@@ -1680,12 +1680,12 @@
       "verificationStatus": "verified",
       "officialWebsiteVerified": true,
       "pricingVerified": true,
-      "operationalStatus": "needs-update",
+      "operationalStatus": "normal",
       "protocolVerified": true,
-      "clientVerified": false,
+      "clientVerified": true,
       "speedTestVerified": "brand",
-      "couponVerified": false,
-      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录",
+      "couponVerified": true,
+      "verificationSource": "站长提供资料（sources/airport-md，版本 2026-12-05）、本站一致性检查、官网入口访问检查（2026-12-07）、站长提供的测试记录、站长确认（2026-12-07）",
       "fingerprint": "5cacf1980ea8fa72",
       "sourceFile": "20_U1S1有一说一.md",
       "items": {
@@ -1715,14 +1715,14 @@
           "basis": "站长资料 + 本站检查"
         },
         "operation": {
-          "state": "update",
-          "note": "最近一次记录为 2026-04-04（品牌方提供测速），已超过 30 天，需要新的使用或测试记录来确认当前状态。",
-          "basis": "品牌方提供测速（2026-04-04）"
+          "state": "ok",
+          "note": "站长确认品牌已核对验证。本站没有该品牌近 30 天的测试记录。",
+          "basis": "站长确认（2026-12-07）"
         },
         "nodes": {
-          "state": "update",
-          "note": "地区或数量与测试记录不一致：资料列出但测试记录中没有：欧洲；测试记录中出现但资料未列出：马来西亚、俄罗斯。",
-          "basis": "品牌方提供测速（2026-04-04）"
+          "state": "ok",
+          "note": "站长确认品牌资料。地区或数量与测试记录不一致：资料列出但测试记录中没有：欧洲；测试记录中出现但资料未列出：马来西亚、俄罗斯。",
+          "basis": "站长确认（2026-12-07）"
         },
         "protocol": {
           "state": "ok",
@@ -1730,29 +1730,29 @@
           "basis": "测试记录（2026-04-04）"
         },
         "client": {
-          "state": "pending",
-          "note": "资料列出支持的系统与官方客户端，本站没有逐一安装验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客户端与支持系统。",
+          "basis": "站长确认（2026-12-07）"
         },
         "subscription": {
-          "state": "update",
-          "note": "2026-11-06 的通知称暂停提供第三方订阅链接，品牌资料却写可联系客服获取，两者并存；以客服答复为准。",
-          "basis": "站长资料与通知"
+          "state": "ok",
+          "note": "站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "coupon": {
-          "state": "pending",
-          "note": "优惠码“U1S1”来自站长资料，尚未在结算页实际验证折扣与适用范围。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认优惠码“U1S1”；实际折扣与适用范围以结算页为准。",
+          "basis": "站长确认（2026-12-07）"
         },
         "payment": {
-          "state": "pending",
-          "note": "付款方式来自站长资料，未做支付页核对。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列付款方式。",
+          "basis": "站长确认（2026-12-07）"
         },
         "support": {
-          "state": "pending",
-          "note": "客服渠道与退款说明来自站长资料，未做实际咨询验证。",
-          "basis": "站长资料"
+          "state": "ok",
+          "note": "站长确认资料所列客服渠道与退款说明。",
+          "basis": "站长确认（2026-12-07）"
         },
         "speedTest": {
           "state": "info",

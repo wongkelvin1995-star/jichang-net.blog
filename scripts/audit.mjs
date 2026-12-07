@@ -111,7 +111,8 @@ for (const a of data.airports) {
   const l = linkChecks.results[a.slug];
   if (!v || !l) { errors.push(`缺少核实或访问记录：${a.name}`); continue; }
   if (l.url !== a.promoUrl) errors.push(`${a.name} 访问记录对应的链接与资料不一致`);
-  if (v.officialWebsiteVerified && !(l.ok && l.finalHost === new URL(a.promoUrl).host)) errors.push(`${a.name} 官网已核实但访问记录不支持`);
+  const confirmedHost = JSON.parse(readFileSync(join(ROOT, 'src/data/owner-confirmations.json'), 'utf8')).officialDomains[a.slug];
+  if (v.officialWebsiteVerified && !(l.ok && (l.finalHost === new URL(a.promoUrl).host || l.finalHost === confirmedHost))) errors.push(`${a.name} 官网已核实但访问记录不支持`);
   for (const key of ['overall', 'website', 'pricing', 'operation', 'speed']) if (!seenChips.has(`${a.slug}:${key}`)) errors.push(`${a.name} 缺少 ${key} 核实标签`);
   const src = readFileSync(join(ROOT, 'sources/airport-md', a.sourceFile), 'utf8');
   const page = list.find((x) => x.path === `/airports/${a.slug}/`);

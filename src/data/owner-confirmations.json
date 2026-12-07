@@ -1,0 +1,42 @@
+{
+  "confirmedAt": "2026-12-07",
+  "note": "站长本人的核对声明，非本站独立检查。资料文件指纹变化后自动失效。",
+  "pricingCheckedAtCheckout": [
+    "breezenet",
+    "flycat",
+    "firefly",
+    "onlyrabbit",
+    "sogo",
+    "stardream"
+  ],
+  "officialDomains": {
+    "flycat": "sk99.fei9sjf.xyz"
+  },
+  "connected": {
+    "breezenet": "2026-12-07",
+    "dalaoyun": "2026-12-06"
+  },
+  "allBrandsReviewed": true,
+  "fingerprints": {
+    "lingdongyun": "fddf5f75e664dc45",
+    "twilight": "0ac434a602dd1caa",
+    "breezenet": "239e866f9962c062",
+    "flycat": "20711a6bf6920c83",
+    "dalaoyun": "323daf930637eee1",
+    "invisible": "5c11e8d1835c248f",
+    "laddercloud": "70e8e6314f9c8ba2",
+    "flyv": "dc8920b7ad62032e",
+    "wavenet": "fa941b1ec7738fdb",
+    "worryfree": "324d9429a9a0b9c2",
+    "firefly": "e3f9e07b252bd83d",
+    "onlyrabbit": "b04d690cb86b57fe",
+    "lingmao": "283d829a93aa732a",
+    "quanqiuyun": "c7bd9b952a12da2c",
+    "kuajie": "26fe75ca558a9eaa",
+    "flashleap": "6a8cc6c650fc47e2",
+    "sogo": "c9f9ae4925b75477",
+    "stardream": "92ecb7f43a85d07a",
+    "lightspeed": "fceae93cbb88a4d7",
+    "u1s1": "5cacf1980ea8fa72"
+  }
+}

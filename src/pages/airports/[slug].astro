@@ -43,7 +43,7 @@ const testChip = (b: (typeof a.tests.blocks)[number], i: number): Chip =>
 
       <h2>已知限制与购买前注意事项</h2>
       <ul>{n.cautions.map((c) => <li>{c}</li>)}</ul>
-      {n.conflicts.length > 0 && <><h3>资料中需要核实的出入</h3><ul>{n.conflicts.map((c) => <li>{c}</li>)}</ul></>}
+      {n.conflicts.length > 0 && <><h3>资料中存在的出入</h3><ul>{n.conflicts.map((c) => <li>{c}</li>)}</ul></>}
 
       <h2 id="verification">资料核实</h2>
       <div class="table-scroll"><table class="verify-table">

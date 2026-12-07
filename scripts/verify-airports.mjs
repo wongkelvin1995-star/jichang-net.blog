@@ -149,6 +149,44 @@ const ENTRY = (a) => {
   return { state: 'ok', note: `${l.checkedAt} 访问返回 HTTP ${l.status}，落地域名与入口一致（${l.finalHost}）；${brandTitle}。`, basis: '本站访问检查' };
 };
 
+// ---------- 站长确认 ----------
+// 只覆盖站长明确声明核对过的内容，依据一律写“站长确认”，原有的出入说明保留给读者。
+// 测速资料不受影响：没有测试记录就不能显示“站长实测”。
+const owner = existsSync(root + 'src/data/owner-confirmations.json') ? JSON.parse(read('src/data/owner-confirmations.json')) : null;
+const fingerprintOf = (a) => createHash('sha256').update(readFileSync(root + 'sources/airport-md/' + a.sourceFile)).digest('hex').slice(0, 16);
+
+function applyOwner(a, items) {
+  if (!owner || owner.fingerprints[a.slug] !== fingerprintOf(a)) return;
+  const d = owner.confirmedAt;
+  const confirm = (key, note) => { items[key] = { state: 'ok', note, basis: `站长确认（${d}）` }; };
+
+  if (owner.pricingCheckedAtCheckout.includes(a.slug)) {
+    const odd = items.pricing.state === 'update' ? ` 提示：部分周期的折扣幅度与其他档位或资料标注不同，下单时以结算页金额为准。` : '';
+    confirm('pricing', `站长确认已在官网结算页核对无误。${odd}`);
+  }
+  const domain = owner.officialDomains[a.slug];
+  if (domain && links.results[a.slug]?.ok && links.results[a.slug].finalHost === domain) {
+    confirm('entryLink', `${links.checkedAt} 访问返回 HTTP ${links.results[a.slug].status}，入口跳转到 ${domain}；站长确认该域名为本品牌官方域名。`);
+    confirm('officialWebsite', `站长确认的官方入口，跳转后的域名 ${domain} 亦为官方域名。`);
+  }
+  const connected = owner.connected[a.slug];
+  const fresh = days(connected ?? d, today) <= OPERATION_WINDOW_DAYS;
+  if (items.operation.state !== 'ok' && fresh) {
+    confirm('operation', connected
+      ? `站长确认 ${connected} 登录并连接成功。`
+      : `站长确认品牌已核对验证。本站没有该品牌近 ${OPERATION_WINDOW_DAYS} 天的测试记录。`);
+  }
+  if (!owner.allBrandsReviewed) return;
+  const keep = (key, text) => { if (items[key].state !== 'ok') confirm(key, text); };
+  keep('nodes', `站长确认品牌资料。${items.nodes.state === 'update' ? items.nodes.note : '暂无节点测试记录可供对照。'}`);
+  keep('protocol', `站长确认品牌资料所列协议：${a.protocols.join('、')}。`);
+  keep('client', '站长确认资料所列客户端与支持系统。');
+  keep('subscription', '站长确认现有说明：可联系客服获取订阅链接；另有 2026-11-06 的通知称暂停提供，以客服当时答复为准。');
+  keep('coupon', `站长确认${a.coupon.code ? `优惠码“${a.coupon.code}”` : '优惠信息'}；实际折扣与适用范围以结算页为准。`);
+  keep('payment', '站长确认资料所列付款方式。');
+  keep('support', '站长确认资料所列客服渠道与退款说明。');
+}
+
 const brands = {};
 for (const a of airports) {
   const entry = ENTRY(a);
@@ -179,6 +217,7 @@ for (const a of airports) {
     support: { state: 'pending', note: '客服渠道与退款说明来自站长资料，未做实际咨询验证。', basis: '站长资料' },
     speedTest: speedCheck(a, SPEED_NOTES[a.slug]),
   };
+  applyOwner(a, items);
   const core = ['brand', 'officialWebsite', 'entryLink', 'pricing', 'traffic'];
   const verificationStatus = core.every((k) => items[k].state === 'ok') ? 'verified' : core.some((k) => items[k].state === 'update') ? 'update' : 'pending';
   const fingerprint = createHash('sha256').update(readFileSync(root + 'sources/airport-md/' + a.sourceFile)).digest('hex').slice(0, 16);
@@ -191,7 +230,7 @@ for (const a of airports) {
     clientVerified: items.client.state === 'ok',
     speedTestVerified: items.speedTest.level ?? 'none',
     couponVerified: items.coupon.state === 'ok',
-    verificationSource: SOURCE, fingerprint, sourceFile: a.sourceFile, items,
+    verificationSource: owner ? `${SOURCE}、站长确认（${owner.confirmedAt}）` : SOURCE, fingerprint, sourceFile: a.sourceFile, items,
   };
   const old = prev.brands?.[a.slug];
   const same = old && JSON.stringify({ ...old, verifiedAt: undefined }) === JSON.stringify({ ...content, verifiedAt: undefined });

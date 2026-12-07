@@ -78,7 +78,7 @@ const testChip = (b: (typeof a.tests.blocks)[number], i: number): Chip =>
       <ul>{a.media.map((l) => <li>{l.trim()}</li>)}</ul>
 
       <h2>网络研究记录</h2>
-      {a.tests.blocks.length === 0 && <p><span class="tag warn">待核实</span> {a.tests.note || '暂无测试记录'}。在取得可比较的实测资料前，本站不描述它的实际网络表现。</p>}
+      {a.tests.blocks.length === 0 && <p>{a.tests.note || '暂无测试记录'}。在取得可比较的实测资料前，本站不描述它的实际网络表现。</p>}
       {a.tests.blocks.map((b, i) => (
         <section>
           <h3>{b.kind} · {b.when || '时间见下'} <VerifyBadge chip={testChip(b, i)} /></h3>
@@ -99,7 +99,7 @@ const testChip = (b: (typeof a.tests.blocks)[number], i: number): Chip =>
       {charts.map((c) => <Chart {...c} />)}
 
       <h2>长期连接表现</h2>
-      <p><span class="tag warn">待核实</span> 现有资料没有连续多日的采样，因此本页不给出在线率、稳定性百分比或评分。可参照<a href="/about/#standard">评价标准</a>自己记录。</p>
+      <p>现有资料没有连续多日的采样，因此本页不给出在线率、稳定性百分比或评分。可参照<a href="/about/#standard">评价标准</a>自己记录。</p>
 
       <h2>客服、退款与防骗</h2>
       <ul>{a.support.map((l) => <li>{l}</li>)}</ul>
